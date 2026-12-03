@@ -6,16 +6,20 @@
   <title>TRRetro - 23 Oyunlu Retro Arcade Merkezi</title>
   <style>
     :root {
-      --bg: #070913;
-      --panel: #11162a;
-      --panel-2: #18203d;
-      --neon-cyan: #00f5d4;
-      --neon-pink: #ff2a85;
-      --neon-yellow: #ffd166;
-      --neon-purple: #9b5de5;
-      --text: #eef2ff;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg-0: #050711;
+      --bg-1: #0b0f22;
+      --surface: rgba(16, 23, 49, 0.86);
+      --surface-2: rgba(24, 34, 72, 0.92);
+      --cyan: #00f5d4;
+      --pink: #ff2a85;
+      --yellow: #ffd166;
+      --purple: #9b5de5;
+      --blue: #38bdf8;
+      --text: #f1f5ff;
+      --muted: #98a6c7;
+      --line: rgba(148, 163, 184, 0.16);
+      --glow-cyan: 0 0 24px rgba(0, 245, 212, 0.22);
+      --glow-pink: 0 0 24px rgba(255, 42, 133, 0.24);
     }
 
     * {
@@ -26,58 +30,93 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: radial-gradient(circle at top, #151c38 0%, var(--bg) 65%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(155, 93, 229, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(0, 245, 212, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(255, 42, 133, 0.12), transparent 45%),
+        var(--bg-0);
+      overflow-x: hidden;
     }
 
+    /* Üst Bar */
     header.trretro-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 14, 28, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
+      padding: 12px 20px;
+      background: rgba(7, 10, 23, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
 
-    .brand-group {
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.18), rgba(255, 42, 133, 0.22));
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .brand-text {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
     }
 
     .made-by {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--neon-yellow);
+      letter-spacing: 2px;
+      color: var(--yellow);
       text-transform: uppercase;
-      margin-bottom: 2px;
     }
 
     .brand-title {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
-      letter-spacing: 2px;
-      line-height: 1;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-yellow));
+      letter-spacing: 2.5px;
+      line-height: 1.05;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--pink), var(--yellow));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .header-actions {
+    .header-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 800;
     }
 
     button, input {
@@ -85,105 +124,165 @@
     }
 
     .btn {
-      background: var(--panel-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn:hover:not(:disabled) {
-      border-color: var(--neon-cyan);
-      background: #222d54;
+      border-color: rgba(0, 245, 212, 0.65);
+      background: rgba(34, 48, 102, 0.96);
+      transform: translateY(-1px);
     }
 
     .btn:active:not(:disabled) {
-      transform: scale(0.97);
+      transform: translateY(0) scale(0.98);
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
     .btn-cyan {
-      background: rgba(0, 245, 212, 0.14);
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.2), rgba(56, 189, 248, 0.14));
+      border-color: rgba(0, 245, 212, 0.65);
+      color: var(--cyan);
+      box-shadow: var(--glow-cyan);
     }
 
     .btn-pink {
-      background: rgba(255, 42, 133, 0.16);
-      border-color: var(--neon-pink);
-      color: #ff85b8;
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.26), rgba(155, 93, 229, 0.18));
+      border-color: rgba(255, 42, 133, 0.72);
+      color: #ff9bc6;
+      box-shadow: var(--glow-pink);
     }
 
     .btn-yellow {
-      background: rgba(255, 209, 102, 0.16);
-      border-color: var(--neon-yellow);
-      color: var(--neon-yellow);
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.22), rgba(255, 145, 0, 0.14));
+      border-color: rgba(255, 209, 102, 0.72);
+      color: var(--yellow);
     }
 
-    .container {
-      max-width: 1240px;
+    /* Ana Izgara */
+    .layout {
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 18px;
+      padding: 20px;
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 20px;
     }
 
-    @media (max-width: 920px) {
-      .container {
+    @media (max-width: 960px) {
+      .layout {
         grid-template-columns: 1fr;
+        padding: 14px;
       }
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
 
-    .hud {
+    /* Kabin Üst Bilgisi */
+    .cabinet-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      background: #0b0f1f;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      margin-bottom: 14px;
     }
 
-    .hud-item {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .hud-item strong {
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .crt-wrap {
-      position: relative;
-      background: #05070f;
-      border: 3px solid #2b355c;
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
+    .game-badge {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+    }
+
+    .game-badge h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .status-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(255, 209, 102, 0.14);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(6, 9, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .stat-box strong {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .stat-box.best strong {
+      color: var(--yellow);
+    }
+
+    .stat-box.coins strong {
+      color: #ff85b8;
+    }
+
+    /* CRT Ekran */
+    .crt-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #04060e;
+      border: 2px solid rgba(0, 245, 212, 0.32);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 245, 212, 0.12);
     }
 
     canvas#gameCanvas {
@@ -193,202 +292,301 @@
       cursor: pointer;
     }
 
-    .crt-overlay {
+    .crt-scanlines {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 5;
-      background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%,
-        rgba(0, 0, 0, 0.28) 50%
-      );
-      background-size: 100% 4px;
       display: none;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.32) 50%),
+        radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.45) 100%);
+      background-size: 100% 4px, 100% 100%;
     }
 
-    .crt-enabled .crt-overlay {
+    .crt-on .crt-scanlines {
       display: block;
     }
 
-    .controls-bar {
-      margin-top: 12px;
+    /* Kumanda Alanı */
+    .deck {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 15px;
+      background: rgba(6, 9, 20, 0.65);
+      border: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
     }
 
     .dpad {
       display: grid;
-      grid-template-columns: repeat(3, 44px);
-      grid-template-rows: repeat(2, 44px);
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(2, 46px);
       gap: 6px;
     }
 
-    .dpad .empty {
+    .dpad .spacer {
       visibility: hidden;
     }
 
-    .action-keys {
+    .deck-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
 
-    .hint {
-      margin-top: 10px;
-      font-size: 12px;
+    .tip-bar {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(0, 245, 212, 0.06);
+      border: 1px solid rgba(0, 245, 212, 0.18);
+      font-size: 12.5px;
       color: var(--muted);
       line-height: 1.45;
     }
 
-    .side-section + .side-section {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    /* Sağ Panel */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .side-section h3 {
+    .subcard {
+      background: rgba(7, 10, 23, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .subcard h3 {
       margin: 0 0 10px;
-      font-size: 15px;
-      color: var(--neon-cyan);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .player-row {
+    .name-form {
       display: flex;
       gap: 8px;
     }
 
-    .player-row input {
+    .name-form input {
       flex: 1;
-      background: #0b0f1f;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #050814;
       color: var(--text);
       font-size: 13px;
+      outline: none;
     }
 
-    .leaderboard-list {
+    .name-form input:focus {
+      border-color: var(--cyan);
+    }
+
+    .ad-box-info {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+
+    .lb-list {
       list-style: none;
       margin: 0;
       padding: 0;
-      display: grid;
-      gap: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
-    .leaderboard-list li {
+    .lb-list li {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: #0b0f1f;
-      padding: 8px 10px;
-      border-radius: 10px;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: rgba(18, 25, 54, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 13px;
     }
 
-    .catalog-card {
+    .lb-list li strong {
+      color: var(--yellow);
+      font-size: 14px;
+    }
+
+    /* Oyun Kataloğu */
+    .catalog-panel {
       grid-column: 1 / -1;
     }
 
-    .catalog-top {
+    .catalog-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .filters {
+    .catalog-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .search-input {
-      min-width: 220px;
-      background: #0b0f1f;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      color: var(--text);
-      font-size: 13px;
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(8, 12, 26, 0.8);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
     }
 
-    .game-grid {
+    .pill:hover {
+      color: var(--text);
+      border-color: rgba(0, 245, 212, 0.45);
+    }
+
+    .pill.active {
+      background: rgba(0, 245, 212, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .search-box {
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(8, 12, 26, 0.85);
+      color: var(--text);
+      font-size: 13px;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--cyan);
+    }
+
+    .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
       gap: 10px;
-      max-height: 460px;
+      max-height: 440px;
       overflow-y: auto;
       padding-right: 4px;
     }
 
-    .game-item {
-      background: #0b0f1f;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .game-card {
+      position: relative;
       text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(8, 12, 26, 0.78);
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .game-item:hover {
-      border-color: var(--neon-cyan);
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 245, 212, 0.55);
+      background: rgba(18, 26, 56, 0.9);
     }
 
-    .game-item.active {
-      border-color: var(--neon-pink);
-      background: rgba(255, 42, 133, 0.12);
+    .game-card.active {
+      border-color: var(--pink);
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.18), rgba(155, 93, 229, 0.12));
+      box-shadow: 0 0 20px rgba(255, 42, 133, 0.18);
     }
 
-    .game-num {
+    .game-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 11px;
-      color: var(--neon-yellow);
       font-weight: 800;
     }
 
-    .game-name {
-      font-size: 14px;
-      font-weight: 700;
+    .game-idx {
+      color: var(--yellow);
     }
 
-    .game-cat {
-      font-size: 11px;
+    .game-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
       color: var(--muted);
+      font-size: 10.5px;
     }
 
+    .game-card-name {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    /* Toast */
     #retroToast {
       position: fixed;
-      top: 72px;
-      right: 18px;
-      z-index: 60;
+      top: 76px;
+      right: 20px;
+      z-index: 90;
       pointer-events: none;
-      max-width: 320px;
-      background: #141b36;
-      border: 1px solid var(--neon-cyan);
-      border-radius: 12px;
-      padding: 10px 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      transform: translateX(140%);
-      transition: transform 0.25s ease;
+      max-width: 330px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(14, 20, 44, 0.96);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+      transform: translateX(145%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #retroToast.toast-visible {
+    #retroToast.show {
       transform: translateX(0);
     }
 
     #retroToast strong {
       display: block;
-      font-size: 12px;
-      color: var(--neon-cyan);
-      margin-bottom: 2px;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      margin-bottom: 3px;
     }
 
     #retroToast span {
@@ -396,107 +594,108 @@
       color: var(--text);
     }
 
-    /* Reklam Penceresi (Modal) */
-    .ad-backdrop {
+    /* Ödüllü Reklam Penceresi */
+    .ad-overlay {
       position: fixed;
       inset: 0;
-      z-index: 120;
-      background: rgba(3, 5, 12, 0.88);
-      backdrop-filter: blur(7px);
+      z-index: 130;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      background: rgba(3, 5, 13, 0.88);
+      backdrop-filter: blur(8px);
     }
 
-    .ad-backdrop.open {
+    .ad-overlay.open {
       display: flex;
     }
 
-    .ad-window {
+    .ad-modal {
       width: 100%;
-      max-width: 520px;
-      background: #11172e;
-      border: 2px solid var(--neon-yellow);
-      border-radius: 18px;
+      max-width: 530px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      background: #101730;
+      border: 1.5px solid rgba(255, 209, 102, 0.75);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 36px rgba(255, 209, 102, 0.16);
     }
 
-    .ad-topbar {
-      background: #0a0e1d;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
+    .ad-head {
+      padding: 13px 18px;
+      background: #090d1d;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .ad-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
+    .ad-pill {
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 209, 102, 0.16);
-      color: var(--neon-yellow);
-    }
-
-    .ad-timer-pill {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--neon-cyan);
+      letter-spacing: 0.8px;
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--yellow);
     }
 
-    .ad-body {
-      padding: 18px;
+    .ad-count {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .ad-content {
+      padding: 20px;
       text-align: center;
     }
 
-    .ad-body h3 {
+    .ad-content h3 {
       margin: 0 0 6px;
       font-size: 19px;
-      color: var(--text);
+      font-weight: 800;
     }
 
-    .ad-body p {
+    .ad-content p {
       margin: 0 0 14px;
       font-size: 13px;
       color: var(--muted);
     }
 
-    .ad-banner-frame {
-      min-height: 110px;
+    .ad-unit-box {
+      min-height: 104px;
       overflow-x: auto;
       border-radius: 14px;
+      padding: 14px;
+      background: #070b18;
       border: 1px dashed rgba(0, 245, 212, 0.45);
-      background: #090d1b;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
     }
 
-    .ad-meter {
+    .ad-bar {
       width: 100%;
       height: 8px;
-      background: #090d1b;
       border-radius: 999px;
       overflow: hidden;
-      margin: 14px 0 16px;
-      border: 1px solid var(--border);
+      margin: 15px 0 16px;
+      background: #070b18;
+      border: 1px solid var(--line);
     }
 
-    .ad-meter-fill {
+    .ad-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-yellow));
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--yellow));
       transition: width 0.25s linear;
     }
 
-    .ad-footer {
+    .ad-actions {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
@@ -504,156 +703,179 @@
 </head>
 <body>
   <header class="trretro-header">
-    <div class="brand-group">
-      <span class="made-by">MADE BY MUHSIN</span>
-      <div class="brand-title">TRRETRO</div>
+    <div class="brand">
+      <div class="brand-emblem">🕹️</div>
+      <div class="brand-text">
+        <span class="made-by">MADE BY MUHSIN</span>
+        <div class="brand-title">TRRETRO</div>
+      </div>
     </div>
 
-    <div class="header-actions">
-      <button type="button" class="btn btn-yellow" id="coinBtn">📺 Reklam İzle (+1 Jeton)</button>
-      <button type="button" class="btn" id="crtBtn">📺 CRT: AÇIK</button>
-      <button type="button" class="btn" id="soundBtn">🔊 Ses: AÇIK</button>
-      <button type="button" class="btn btn-pink" id="startBtn">▶ Başlat (1 Jeton)</button>
+    <div class="header-controls">
+      <div class="coin-pill">🪙 <span id="topCoinVal">2</span> Jeton</div>
+      <button type="button" class="btn btn-yellow" id="openAdTopBtn">📺 Reklam İzle (+1)</button>
+      <button type="button" class="btn" id="crtToggleBtn">📺 CRT: AÇIK</button>
+      <button type="button" class="btn" id="soundToggleBtn">🔊 Ses: AÇIK</button>
+      <button type="button" class="btn btn-pink" id="startGameBtn">▶ Başlat (1 Jeton)</button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card" id="oyun-kabini">
-      <div class="hud">
-        <div class="hud-item">Oyun: <strong id="activeGameTitle">Süper Yılan</strong></div>
-        <div class="hud-item">Durum: <strong id="statusVal">HAZIR</strong></div>
-        <div class="hud-item">Skor: <strong id="scoreVal">0</strong></div>
-        <div class="hud-item">En İyi: <strong id="bestVal">0</strong></div>
-        <div class="hud-item">Jeton: <strong id="coinCount">2</strong></div>
+  <main class="layout">
+    <section class="panel" id="cabinetSection">
+      <div class="cabinet-top">
+        <div class="game-badge">
+          <h2 id="gameTitleEl">Süper Yılan</h2>
+          <span class="status-chip" id="statusChipEl">HAZIR</span>
+        </div>
+        <button type="button" class="btn" id="extraModeBtn" style="display:none;">Mod Değiştir</button>
       </div>
 
-      <div class="crt-wrap crt-enabled" id="crtBox">
+      <div class="stats-strip">
+        <div class="stat-box">
+          <span>Anlık Skor</span>
+          <strong id="scoreEl">0</strong>
+        </div>
+        <div class="stat-box best">
+          <span>En Yüksek Skor</span>
+          <strong id="bestEl">0</strong>
+        </div>
+        <div class="stat-box coins">
+          <span>Jeton Bakiyesi</span>
+          <strong id="hudCoinEl">2</strong>
+        </div>
+      </div>
+
+      <div class="crt-frame crt-on" id="crtFrame">
         <canvas id="gameCanvas" width="640" height="480"></canvas>
-        <div class="crt-overlay"></div>
+        <div class="crt-scanlines"></div>
       </div>
 
-      <div class="controls-bar">
+      <div class="deck">
         <div class="dpad" aria-label="Yön Tuşları">
-          <span class="empty"></span>
+          <span class="spacer"></span>
           <button type="button" class="btn" data-dir="up">▲</button>
-          <span class="empty"></span>
+          <span class="spacer"></span>
           <button type="button" class="btn" data-dir="left">◀</button>
           <button type="button" class="btn" data-dir="down">▼</button>
           <button type="button" class="btn" data-dir="right">▶</button>
         </div>
 
-        <div class="action-keys">
-          <button type="button" class="btn btn-cyan" id="actionBtn">⚡ Aksiyon / Ateş</button>
-          <button type="button" class="btn" id="extraModeBtn" style="display:none;">Mod Değiştir</button>
+        <div class="deck-actions">
+          <button type="button" class="btn btn-cyan" id="actionTriggerBtn">⚡ Aksiyon / Ateş</button>
         </div>
       </div>
 
-      <div class="hint" id="controlHint">
-        Her oyun 1 Jeton harcar. Jetonun biterse reklam penceresi açılır ve reklam bitince 1 Jeton kazanırsın.
+      <div class="tip-bar" id="gameTipEl">
+        Yön tuşları / WASD ile yılanı yönlendir, yemleri topla! (Başlatmak için 1 Jeton gerekir.)
       </div>
     </section>
 
-    <aside class="card">
-      <div class="side-section">
-        <h3>Oyuncu Rumuzu</h3>
-        <div class="player-row">
+    <aside class="panel side-stack">
+      <div class="subcard">
+        <h3><span>Oyuncu Rumuzu</span></h3>
+        <div class="name-form">
           <input type="text" id="playerNameInput" maxlength="12" placeholder="Rumuzun (ör. MUHSIN)" />
           <button type="button" class="btn btn-cyan" id="saveNameBtn">Kaydet</button>
         </div>
       </div>
 
-      <div class="side-section">
-        <h3>Reklam & Jeton Kasası</h3>
-        <p style="font-size: 13px; color: var(--muted); margin: 0 0 10px; line-height: 1.45;">
-          Jetonun bittiğinde oyuna giremezsin. Reklam penceresini açıp süreyi tamamladığında <strong>+1 Jeton</strong> hesabına eklenir.
+      <div class="subcard">
+        <h3><span>Ödüllü Jeton Kasası</span></h3>
+        <p class="ad-box-info">
+          Her oyun <strong>1 Jeton</strong> harcar. Jetonun kalmazsa reklam penceresi açılır ve reklamı tamamladığında <strong>+1 Jeton</strong> kazanırsın.
         </p>
-        <button type="button" class="btn btn-yellow" id="sideAdBtn" style="width: 100%;">🎬 Reklam Penceresini Aç (+1 Jeton)</button>
+        <button type="button" class="btn btn-yellow" id="openAdSideBtn" style="width:100%;">
+          🎬 Reklam Penceresini Aç (+1 Jeton)
+        </button>
       </div>
 
-      <div class="side-section">
-        <h3>Bu Oyun İçin Rekorlar</h3>
-        <ul class="leaderboard-list" id="leaderboardList"></ul>
-        <div style="margin-top: 10px;">
-          <button type="button" class="btn" id="resetScoresBtn">Rekorları Sıfırla</button>
+      <div class="subcard">
+        <h3><span>Rekor Tablosu</span></h3>
+        <ul class="lb-list" id="leaderboardEl"></ul>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn" id="resetScoresBtn" style="width:100%;">Rekorları Sıfırla</button>
         </div>
       </div>
     </aside>
 
-    <section class="card catalog-card">
-      <div class="catalog-top">
-        <div class="filters" id="categoryFilters">
-          <button type="button" class="btn btn-cyan" data-cat="Tümü">Tümü (23)</button>
-          <button type="button" class="btn" data-cat="Arcade">Arcade</button>
-          <button type="button" class="btn" data-cat="Aksiyon">Aksiyon</button>
-          <button type="button" class="btn" data-cat="Bulmaca">Bulmaca</button>
-          <button type="button" class="btn" data-cat="Refleks">Refleks</button>
+    <section class="panel catalog-panel">
+      <div class="catalog-head">
+        <h2 class="catalog-title">23 Oyun Kataloğu</h2>
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="filterBar">
+            <button type="button" class="pill active" data-cat="Tümü">Tümü (23)</button>
+            <button type="button" class="pill" data-cat="Arcade">Arcade</button>
+            <button type="button" class="pill" data-cat="Aksiyon">Aksiyon</button>
+            <button type="button" class="pill" data-cat="Bulmaca">Bulmaca</button>
+            <button type="button" class="pill" data-cat="Refleks">Refleks</button>
+          </div>
+          <input type="search" class="search-box" id="searchInput" placeholder="Oyun ara..." />
         </div>
-        <input type="search" class="search-input" id="gameSearch" placeholder="23 oyun içinde ara..." />
       </div>
 
-      <div class="game-grid" id="gameGrid"></div>
+      <div class="games-grid" id="gamesGrid"></div>
     </section>
   </main>
 
-  <!-- REKLAM PENCERESİ -->
-  <div class="ad-backdrop" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
-    <div class="ad-window">
-      <div class="ad-topbar">
-        <span class="ad-tag">REKLAM PENCERESİ • +1 JETON</span>
-        <span class="ad-timer-pill" id="adTimerBadge">5 sn</span>
+  <!-- ÖDÜLLÜ REKLAM PENCERESİ -->
+  <div class="ad-overlay" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+    <div class="ad-modal">
+      <div class="ad-head">
+        <span class="ad-pill">SPONSORLU REKLAM • +1 JETON</span>
+        <span class="ad-count" id="adCounterText">5 sn</span>
       </div>
 
-      <div class="ad-body">
-        <h3 id="adModalTitle">Sponsorlu Reklam İzleniyor</h3>
-        <p id="adStatusText">Jeton ödülünün açılması için 5 saniye bekle...</p>
+      <div class="ad-content">
+        <h3 id="adTitle">Ödüllü Reklam Penceresi</h3>
+        <p id="adDesc">Jeton ödülünün açılması için 5 saniye bekle...</p>
 
-        <div class="ad-banner-frame" id="AD_CONTAINER"></div>
+        <div class="ad-unit-box" id="AD_CONTAINER"></div>
 
-        <div class="ad-meter">
-          <div class="ad-meter-fill" id="adProgressFill"></div>
+        <div class="ad-bar">
+          <div class="ad-bar-fill" id="adBarFill"></div>
         </div>
 
-        <div class="ad-footer">
-          <button type="button" class="btn" id="closeAdBtn">Vazgeç</button>
-          <button type="button" class="btn btn-yellow" id="claimCoinBtn" disabled>⏳ Bekle (5s)</button>
+        <div class="ad-actions">
+          <button type="button" class="btn" id="cancelAdBtn">Vazgeç</button>
+          <button type="button" class="btn btn-yellow" id="claimRewardBtn" disabled>⏳ Bekle (5s)</button>
         </div>
       </div>
     </div>
   </div>
 
   <div id="retroToast">
-    <strong id="toastTitle">TRRETRO</strong>
-    <span id="toastMessage">Hazır!</span>
+    <strong id="toastHead">TRRETRO</strong>
+    <span id="toastBody">Hazır!</span>
   </div>
 
   <script>
     const GAMES = [
-      { id: "snake", name: "Süper Yılan", cat: "Arcade", hint: "Yön tuşları / WASD ile yılanı yönlendir, yemleri topla!" },
-      { id: "invaders", name: "Uzay İstilacıları", cat: "Aksiyon", hint: "Sol/Sağ ile gemiyi hareket ettir, Boşluk / Aksiyon ile uzaylıları vur!" },
-      { id: "breakout", name: "Neon Tuğla Kırma", cat: "Arcade", hint: "Sol/Sağ ile raketi kaydır, tüm neon tuğlaları kır!" },
-      { id: "xox", name: "Neon XOX", cat: "Bulmaca", hint: "Ekrandaki karelere tıkla (veya Aksiyon'a bas), 3'lü sırayı tamamla!" },
-      { id: "memory", name: "Hafıza Kartı", cat: "Bulmaca", hint: "Kartlara tıklayarak eşleşen sembolleri bul!" },
-      { id: "pong", name: "Retro Pong Tenis", cat: "Arcade", hint: "Yukarı/Aşağı ile raketi yönet, topu CPU'ya karşı sektir!" },
-      { id: "mines", name: "Mayın Tarlası", cat: "Bulmaca", hint: "Karelere tıkla ve mayınlara basmadan güvenli alanları aç! (Mod ile Bayrak)" },
-      { id: "dodge", name: "Meteor Kaçışı", cat: "Refleks", hint: "Sol/Sağ ile meteor yağmurundan kaç!" },
-      { id: "clicker", name: "Turbo Tıklama", cat: "Refleks", hint: "10 saniye içinde Boşluk / Ekrana olabildiğince hızlı bas!" },
-      { id: "simon", name: "Renk Hafızası", cat: "Refleks", hint: "Yanan renk sırasını takip et ve aynı sırayla karelere tıkla!" },
-      { id: "flappy", name: "Kanatlı Kuş", cat: "Arcade", hint: "Boşluk / Ekrana dokunarak kuşu zıplat ve borulardan geç!" },
-      { id: "catcher", name: "Yıldız Toplayıcı", cat: "Arcade", hint: "Sol/Sağ ile sepeti hareket ettir, yıldızları yakala, bombalardan kaç!" },
-      { id: "shooter_x", name: "Galaksi Avcısı", cat: "Aksiyon", hint: "Yukarı/Aşağı hareket et, Boşluk ile lazer ateşleyip düşman gemilerini yok et!" },
-      { id: "maze_dash", name: "Labirent Koşusu", cat: "Bulmaca", hint: "Yön tuşlarıyla engellere çarpmadan yeşil çıkış kapısına ulaş!" },
-      { id: "reflex_box", name: "Hızlı Refleks", cat: "Refleks", hint: "Ekran YEŞİL olduğunda hemen Boşluk / Ekrana bas!" },
-      { id: "cyber_jump", name: "Siber Zıplama", cat: "Arcade", hint: "Boşluk / Yukarı ile engellerin üzerinden atla!" },
-      { id: "laser_grid", name: "Lazer Izgara", cat: "Aksiyon", hint: "4 yöne hareket ederek hareketli lazer ışınlarından kaç ve enerji küplerini topla!" },
-      { id: "pixel_golf", name: "Piksel Golf", cat: "Bulmaca", hint: "Yön tuşlarıyla nişan al, Boşluk ile topu deliğe gönder!" },
-      { id: "turbo_lane", name: "Otoban Yarışı", cat: "Refleks", hint: "Sol/Sağ ile şerit değiştirip karşıdan gelen araçları solla!" },
-      { id: "star_guard", name: "Yıldız Kalkanı", cat: "Aksiyon", hint: "Sol/Sağ ile kalkanı döndür ve merkeze gelen göktaşlarını engelle!" },
-      { id: "tile_flip", name: "Karo Çevirme", cat: "Bulmaca", hint: "Karelere tıklayarak tüm ızgarayı aynı renge çevir!" },
-      { id: "nova_blast", name: "Nova Patlaması", cat: "Aksiyon", hint: "Boşluk ile enerji dalgası patlatıp yaklaşan dronları yok et!" },
-      { id: "aim_pulse", name: "Hedef Vuruşu", cat: "Refleks", hint: "Ekranda beliren hedeflere süre dolmadan tıkla!" }
+      { id: "snake", name: "Süper Yılan", cat: "Arcade", tip: "Yön tuşları / WASD ile yılanı yönlendir, yemleri topla!" },
+      { id: "invaders", name: "Uzay İstilacıları", cat: "Aksiyon", tip: "Sol/Sağ ile gemiyi hareket ettir, Boşluk / Aksiyon ile uzaylıları vur!" },
+      { id: "breakout", name: "Neon Tuğla Kırma", cat: "Arcade", tip: "Sol/Sağ ile raketi kaydır, tüm neon tuğlaları kır!" },
+      { id: "xox", name: "Neon XOX", cat: "Bulmaca", tip: "Karelere tıkla veya Aksiyon'a bas, 3'lü sırayı tamamla!" },
+      { id: "memory", name: "Hafıza Kartı", cat: "Bulmaca", tip: "Kartlara tıklayarak eşleşen sembolleri bul!" },
+      { id: "pong", name: "Retro Pong Tenis", cat: "Arcade", tip: "Yukarı/Aşağı ile raketi yönet, topu CPU'ya karşı sektir!" },
+      { id: "mines", name: "Mayın Tarlası", cat: "Bulmaca", tip: "Karelere tıkla ve mayınlara basmadan güvenli alanları aç!" },
+      { id: "dodge", name: "Meteor Kaçışı", cat: "Refleks", tip: "Sol/Sağ ile meteor yağmurundan kaç!" },
+      { id: "clicker", name: "Turbo Tıklama", cat: "Refleks", tip: "10 saniye içinde Boşluk / Ekrana olabildiğince hızlı bas!" },
+      { id: "simon", name: "Renk Hafızası", cat: "Refleks", tip: "Yanan renk sırasını takip et ve aynı sırayla karelere tıkla!" },
+      { id: "flappy", name: "Kanatlı Kuş", cat: "Arcade", tip: "Boşluk / Ekrana dokunarak kuşu zıplat ve borulardan geç!" },
+      { id: "catcher", name: "Yıldız Toplayıcı", cat: "Arcade", tip: "Sol/Sağ ile sepeti hareket ettir, yıldızları yakala, bombalardan kaç!" },
+      { id: "shooter_x", name: "Galaksi Avcısı", cat: "Aksiyon", tip: "Yukarı/Aşağı hareket et, Boşluk ile lazer ateşleyip düşmanları yok et!" },
+      { id: "maze_dash", name: "Labirent Koşusu", cat: "Bulmaca", tip: "Yön tuşlarıyla engellere çarpmadan yeşil çıkışa ulaş!" },
+      { id: "reflex_box", name: "Hızlı Refleks", cat: "Refleks", tip: "Ekran YEŞİL olduğunda hemen Boşluk / Ekrana bas!" },
+      { id: "cyber_jump", name: "Siber Zıplama", cat: "Arcade", tip: "Boşluk / Yukarı ile engellerin üzerinden atla!" },
+      { id: "laser_grid", name: "Lazer Izgara", cat: "Aksiyon", tip: "4 yöne hareket ederek hareketli lazer ışınlarından kaç, küpleri topla!" },
+      { id: "pixel_golf", name: "Piksel Golf", cat: "Bulmaca", tip: "Yön tuşlarıyla nişan al, Boşluk ile topu deliğe gönder!" },
+      { id: "turbo_lane", name: "Otoban Yarışı", cat: "Refleks", tip: "Sol/Sağ ile şerit değiştirip karşıdan gelen araçları solla!" },
+      { id: "star_guard", name: "Yıldız Kalkanı", cat: "Aksiyon", tip: "Sol/Sağ ile kalkanı döndür ve merkeze gelen göktaşlarını engelle!" },
+      { id: "tile_flip", name: "Karo Çevirme", cat: "Bulmaca", tip: "Karelere tıklayarak tüm ızgarayı aynı renge çevir!" },
+      { id: "nova_blast", name: "Nova Patlaması", cat: "Aksiyon", tip: "Boşluk ile enerji dalgası patlatıp yaklaşan dronları yok et!" },
+      { id: "aim_pulse", name: "Hedef Vuruşu", cat: "Refleks", tip: "Ekranda beliren hedeflere süre dolmadan tıkla!" }
     ];
 
-    const STORAGE_KEY = "trretro_highscores_v2";
+    const SCORE_KEY = "trretro_highscores_v3";
     const NAME_KEY = "trretro_playername_v1";
     const COIN_KEY = "trretro_coins_v1";
 
@@ -670,7 +892,7 @@
 
     let adTimer = null;
     let adSecondsLeft = 5;
-    let adReadyToClaim = false;
+    let adClaimable = false;
 
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
@@ -679,28 +901,28 @@
       try {
         const raw = localStorage.getItem(COIN_KEY);
         if (raw === null) return 2;
-        const parsed = parseInt(raw, 10);
-        return Number.isFinite(parsed) && parsed >= 0 ? parsed : 2;
+        const n = parseInt(raw, 10);
+        return Number.isFinite(n) && n >= 0 ? n : 2;
       } catch (e) {
         return 2;
       }
     }
 
-    function saveCoins(val) {
+    function setCoins(val) {
       coins = Math.max(0, Math.floor(val));
       try { localStorage.setItem(COIN_KEY, String(coins)); } catch (e) {}
-      updateHud();
+      syncHud();
     }
 
     let coins = loadCoins();
 
     let audioCtx = null;
-    function playSound(type) {
+    function playSound(kind) {
       if (!soundOn) return;
       try {
         if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) audioCtx = new AudioContextClass();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
         }
         if (!audioCtx) return;
         const osc = audioCtx.createOscillator();
@@ -708,29 +930,29 @@
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         const now = audioCtx.currentTime;
-        const freqs = { select: 520, coin: 880, point: 660, hit: 170, start: 740, laser: 980 };
-        osc.type = type === "hit" ? "sawtooth" : "square";
-        osc.frequency.setValueAtTime(freqs[type] || 440, now);
-        gain.gain.setValueAtTime(0.06, now);
+        const map = { select: 520, coin: 880, point: 660, hit: 165, start: 740, laser: 980 };
+        osc.type = kind === "hit" ? "sawtooth" : "square";
+        osc.frequency.setValueAtTime(map[kind] || 440, now);
+        gain.gain.setValueAtTime(0.055, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
         osc.start(now);
         osc.stop(now + 0.13);
       } catch (e) {}
     }
 
-    function showToast(title, msg) {
-      const box = document.getElementById("retroToast");
-      document.getElementById("toastTitle").textContent = title;
-      document.getElementById("toastMessage").textContent = msg;
-      box.classList.add("toast-visible");
+    function showToast(head, body) {
+      const el = document.getElementById("retroToast");
+      document.getElementById("toastHead").textContent = head;
+      document.getElementById("toastBody").textContent = body;
+      el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove("toast-visible"), 2600);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function getPlayerName() {
       try {
-        const val = localStorage.getItem(NAME_KEY);
-        return (val && val.trim()) ? val.trim().toUpperCase() : "MUHSIN";
+        const v = localStorage.getItem(NAME_KEY);
+        return v && v.trim() ? v.trim().toUpperCase() : "MUHSIN";
       } catch (e) {
         return "MUHSIN";
       }
@@ -745,9 +967,9 @@
       showToast("RUMUZ KAYDEDİLDİ", "Aktif oyuncu: " + clean);
     }
 
-    function loadAllScores() {
+    function loadScores() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(SCORE_KEY);
         return raw ? JSON.parse(raw) : {};
       } catch (e) {
         return {};
@@ -756,55 +978,55 @@
 
     function saveScore(gameId, pts) {
       if (!pts || pts <= 0) return;
-      const all = loadAllScores();
+      const all = loadScores();
       const list = Array.isArray(all[gameId]) ? all[gameId] : [];
       list.push({ name: getPlayerName(), score: Math.floor(pts) });
       list.sort((a, b) => b.score - a.score);
       all[gameId] = list.slice(0, 5);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(all)); } catch (e) {}
+      try { localStorage.setItem(SCORE_KEY, JSON.stringify(all)); } catch (e) {}
       renderLeaderboard();
-      updateHud();
+      syncHud();
     }
 
     function resetScores() {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      try { localStorage.removeItem(SCORE_KEY); } catch (e) {}
       playSound("hit");
       renderLeaderboard();
-      updateHud();
-      showToast("REKORLAR SIFIRLANDI", "Skor listesi temizlendi.");
+      syncHud();
+      showToast("REKORLAR SIFIRLANDI", "Tablo temizlendi.");
     }
 
     function renderLeaderboard() {
-      const listEl = document.getElementById("leaderboardList");
-      const all = loadAllScores();
-      const entries = Array.isArray(all[activeGame.id]) ? all[activeGame.id] : [];
-      if (!entries.length) {
-        listEl.innerHTML = "<li><span>Henüz rekor yok</span><strong>0</strong></li>";
+      const ul = document.getElementById("leaderboardEl");
+      const all = loadScores();
+      const rows = Array.isArray(all[activeGame.id]) ? all[activeGame.id] : [];
+      if (!rows.length) {
+        ul.innerHTML = "<li><span>Henüz rekor yok</span><strong>0</strong></li>";
         return;
       }
-      listEl.innerHTML = entries
-        .map((item, idx) => `<li><span>#${idx + 1} ${item.name}</span><strong>${item.score}</strong></li>`)
+      ul.innerHTML = rows
+        .map((r, i) => `<li><span>#${i + 1} ${r.name}</span><strong>${r.score}</strong></li>`)
         .join("");
     }
 
-    function updateHud() {
-      document.getElementById("activeGameTitle").textContent = activeGame.name;
-      document.getElementById("controlHint").textContent = activeGame.hint + " (Başlatmak için 1 Jeton gerekir.)";
-      const statusEl = document.getElementById("statusVal");
-      statusEl.textContent = gameOver ? "BİTTİ" : (gameRunning ? "OYNANIYOR" : (coins > 0 ? "HAZIR" : "JETON YOK"));
-      statusEl.style.color = gameOver ? "#ff2a85" : (gameRunning ? "#00f5d4" : (coins > 0 ? "#ffd166" : "#ff2a85"));
-      document.getElementById("scoreVal").textContent = Math.floor(score);
-      const all = loadAllScores();
+    function syncHud() {
+      document.getElementById("gameTitleEl").textContent = activeGame.name;
+      document.getElementById("gameTipEl").textContent = activeGame.tip + " (Başlatmak için 1 Jeton gerekir.)";
+      const chip = document.getElementById("statusChipEl");
+      chip.textContent = gameOver ? "BİTTİ" : (gameRunning ? "OYNANIYOR" : (coins > 0 ? "HAZIR" : "JETON YOK"));
+      chip.style.color = gameOver ? "#ff85b8" : (gameRunning ? "#00f5d4" : (coins > 0 ? "#ffd166" : "#ff85b8"));
+      document.getElementById("scoreEl").textContent = Math.floor(score);
+      const all = loadScores();
       const best = (all[activeGame.id] && all[activeGame.id][0] && all[activeGame.id][0].score) || 0;
-      document.getElementById("bestVal").textContent = Math.max(best, Math.floor(score));
-      document.getElementById("coinCount").textContent = coins;
+      document.getElementById("bestEl").textContent = Math.max(best, Math.floor(score));
+      document.getElementById("hudCoinEl").textContent = coins;
+      document.getElementById("topCoinVal").textContent = coins;
     }
 
-    function mountBannerAd() {
-      const container = document.getElementById("AD_CONTAINER");
-      if (!container) return;
-      container.innerHTML = "";
-
+    function mountAdUnit() {
+      const box = document.getElementById("AD_CONTAINER");
+      if (!box) return;
+      box.innerHTML = "";
       window.atOptions = {
         key: "822e5c9b956265fcc563314f7013f553",
         format: "iframe",
@@ -812,47 +1034,44 @@
         width: 468,
         params: {}
       };
-
-      const adScript = document.createElement("script");
-      adScript.type = "text/javascript";
-      adScript.setAttribute("data-cfasync", "false");
-      adScript.src = "https://bauval.org/22/822e5c9b956265fcc563314f7013f553";
-      container.appendChild(adScript);
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.setAttribute("data-cfasync", "false");
+      script.src = "https://bauval.org/22/822e5c9b956265fcc563314f7013f553";
+      box.appendChild(script);
     }
 
     function openAdModal() {
       clearInterval(adTimer);
       adSecondsLeft = 5;
-      adReadyToClaim = false;
-      const modal = document.getElementById("adModal");
-      const claimBtn = document.getElementById("claimCoinBtn");
-      const statusText = document.getElementById("adStatusText");
-      const timerBadge = document.getElementById("adTimerBadge");
-      const fill = document.getElementById("adProgressFill");
+      adClaimable = false;
+      const claimBtn = document.getElementById("claimRewardBtn");
+      const desc = document.getElementById("adDesc");
+      const counter = document.getElementById("adCounterText");
+      const fill = document.getElementById("adBarFill");
 
       claimBtn.disabled = true;
       claimBtn.textContent = `⏳ Bekle (${adSecondsLeft}s)`;
-      timerBadge.textContent = `${adSecondsLeft} sn`;
-      statusText.textContent = `Jeton ödülünün açılması için ${adSecondsLeft} saniye bekle...`;
+      counter.textContent = `${adSecondsLeft} sn`;
+      desc.textContent = `Jeton ödülünün açılması için ${adSecondsLeft} saniye bekle...`;
       fill.style.width = "0%";
-      mountBannerAd();
-      modal.classList.add("open");
+      mountAdUnit();
+      document.getElementById("adModal").classList.add("open");
 
       adTimer = setInterval(() => {
         adSecondsLeft--;
-        const pct = ((5 - adSecondsLeft) / 5) * 100;
-        fill.style.width = `${Math.min(100, pct)}%`;
+        fill.style.width = `${Math.min(100, ((5 - adSecondsLeft) / 5) * 100)}%`;
         if (adSecondsLeft > 0) {
           claimBtn.textContent = `⏳ Bekle (${adSecondsLeft}s)`;
-          timerBadge.textContent = `${adSecondsLeft} sn`;
-          statusText.textContent = `Jeton ödülünün açılması için ${adSecondsLeft} saniye bekle...`;
+          counter.textContent = `${adSecondsLeft} sn`;
+          desc.textContent = `Jeton ödülünün açılması için ${adSecondsLeft} saniye bekle...`;
         } else {
           clearInterval(adTimer);
-          adReadyToClaim = true;
+          adClaimable = true;
           claimBtn.disabled = false;
           claimBtn.textContent = "🪙 Ödülü Al (+1 Jeton)";
-          timerBadge.textContent = "HAZIR";
-          statusText.textContent = "Süre tamamlandı! Şimdi +1 Jeton alabilirsin.";
+          counter.textContent = "HAZIR";
+          desc.textContent = "Süre bitti! Şimdi +1 Jeton alabilirsin.";
         }
       }, 1000);
     }
@@ -862,17 +1081,17 @@
       document.getElementById("adModal").classList.remove("open");
     }
 
-    function claimAdReward() {
-      if (!adReadyToClaim) return;
-      saveCoins(coins + 1);
+    function claimReward() {
+      if (!adClaimable) return;
+      setCoins(coins + 1);
       playSound("coin");
       closeAdModal();
-      showToast("+1 JETON KAZANDIN", `Toplam jetonun: ${coins}. Şimdi oynayabilirsin!`);
+      showToast("+1 JETON EKLENDİ", `Toplam jetonun: ${coins}`);
     }
 
     let state = {};
 
-    function resetGameState(autoStart) {
+    function resetGame(autoStart) {
       score = 0;
       tickCount = 0;
       gameOver = false;
@@ -880,10 +1099,10 @@
 
       const extraBtn = document.getElementById("extraModeBtn");
       if (activeGame.id === "xox") {
-        extraBtn.style.display = "inline-block";
+        extraBtn.style.display = "inline-flex";
         extraBtn.textContent = state.xoxVsCpu === false ? "Mod: 2 Kişilik" : "Mod: 1P vs CPU";
       } else if (activeGame.id === "mines") {
-        extraBtn.style.display = "inline-block";
+        extraBtn.style.display = "inline-flex";
         extraBtn.textContent = state.mineFlag ? "Mod: 🚩 Bayrak" : "Mod: ⛏️ Kazı";
       } else {
         extraBtn.style.display = "none";
@@ -894,23 +1113,14 @@
         state = { body: [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }], dir: { x: 1, y: 0 }, food: { x: 20, y: 10 } };
       } else if (id === "invaders") {
         const aliens = [];
-        for (let r = 0; r < 3; r++) {
-          for (let c = 0; c < 8; c++) {
-            aliens.push({ x: 80 + c * 62, y: 50 + r * 42, alive: true });
-          }
-        }
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) aliens.push({ x: 80 + c * 62, y: 50 + r * 42, alive: true });
         state = { shipX: 320, bullets: [], aliens, alienDir: 1 };
       } else if (id === "breakout") {
         const bricks = [];
-        for (let r = 0; r < 4; r++) {
-          for (let c = 0; c < 8; c++) {
-            bricks.push({ x: 28 + c * 74, y: 45 + r * 28, w: 66, h: 18, alive: true });
-          }
-        }
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) bricks.push({ x: 28 + c * 74, y: 45 + r * 28, w: 66, h: 18, alive: true });
         state = { padX: 270, ball: { x: 320, y: 360, vx: 3.6, vy: -3.8 }, bricks };
       } else if (id === "xox") {
-        const vsCpu = state.xoxVsCpu !== false;
-        state = { board: Array(9).fill(""), turn: "X", xoxVsCpu: vsCpu };
+        state = { board: Array(9).fill(""), turn: "X", xoxVsCpu: state.xoxVsCpu !== false };
       } else if (id === "memory") {
         const syms = ["👾", "🕹️", "🚀", "💎", "⭐", "🔥", "👾", "🕹️", "🚀", "💎", "⭐", "🔥"];
         state = { cards: syms.sort(() => Math.random() - 0.5), flipped: [], matched: [], lock: false };
@@ -926,11 +1136,9 @@
         for (let i = 0; i < 36; i++) {
           const r = Math.floor(i / 6), c = i % 6;
           let cnt = 0;
-          for (let dr = -1; dr <= 1; dr++) {
-            for (let dc = -1; dc <= 1; dc++) {
-              const nr = r + dr, nc = c + dc;
-              if (nr >= 0 && nr < 6 && nc >= 0 && nc < 6 && grid[nr * 6 + nc].mine) cnt++;
-            }
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < 6 && nc >= 0 && nc < 6 && grid[nr * 6 + nc].mine) cnt++;
           }
           grid[i].count = cnt;
         }
@@ -977,36 +1185,36 @@
         state = { tx: 300, ty: 220, r: 34, timeLeft: 15.0 };
       }
 
-      updateHud();
-      renderFrame();
+      syncHud();
+      drawFrame();
     }
 
-    function startOrRestartGame() {
+    function startWithCoin() {
       if (coins <= 0) {
         playSound("hit");
-        showToast("JETON BİTTİ!", "Oynamak için reklam izleyip 1 jeton kazan.");
+        showToast("JETON BİTTİ!", "Reklam izleyip +1 Jeton kazanmalısın.");
         openAdModal();
         return;
       }
-      saveCoins(coins - 1);
-      resetGameState(true);
+      setCoins(coins - 1);
+      resetGame(true);
       playSound("start");
-      showToast("OYUN BAŞLADI (-1 JETON)", `${activeGame.name} başladı! Kalan jeton: ${coins}`);
+      showToast("OYUN BAŞLADI (-1 JETON)", `${activeGame.name} aktif!`);
     }
 
-    function finishGame(finalScore) {
+    function endGame(finalPts) {
       if (gameOver) return;
       gameOver = true;
       gameRunning = false;
       playSound("hit");
-      saveScore(activeGame.id, finalScore);
-      updateHud();
-      showToast("OYUN BİTTİ", `${activeGame.name} skorun: ${Math.floor(finalScore)}`);
+      saveScore(activeGame.id, finalPts);
+      syncHud();
+      showToast("OYUN BİTTİ", `${activeGame.name} skorun: ${Math.floor(finalPts)}`);
     }
 
-    function handleDirection(dir) {
+    function handleDir(dir) {
       if (!gameRunning) {
-        if (!gameOver) startOrRestartGame();
+        if (!gameOver) startWithCoin();
         return;
       }
       const id = activeGame.id;
@@ -1031,19 +1239,19 @@
         if (dir === "up") state.y = Math.max(30, state.y - 34);
         if (dir === "down") state.y = Math.min(canvas.height - 30, state.y + 34);
       } else if (id === "maze_dash") {
-        const step = 22;
-        if (dir === "up") state.py = Math.max(20, state.py - step);
-        if (dir === "down") state.py = Math.min(canvas.height - 20, state.py + step);
-        if (dir === "left") state.px = Math.max(20, state.px - step);
-        if (dir === "right") state.px = Math.min(canvas.width - 20, state.px + step);
-      } else if (id === "cyber_jump") {
-        if (dir === "up") handleAction();
+        const s = 22;
+        if (dir === "up") state.py = Math.max(20, state.py - s);
+        if (dir === "down") state.py = Math.min(canvas.height - 20, state.py + s);
+        if (dir === "left") state.px = Math.max(20, state.px - s);
+        if (dir === "right") state.px = Math.min(canvas.width - 20, state.px + s);
+      } else if (id === "cyber_jump" && dir === "up") {
+        handleAct();
       } else if (id === "laser_grid") {
-        const step = 28;
-        if (dir === "up") state.y = Math.max(24, state.y - step);
-        if (dir === "down") state.y = Math.min(canvas.height - 24, state.y + step);
-        if (dir === "left") state.x = Math.max(24, state.x - step);
-        if (dir === "right") state.x = Math.min(canvas.width - 24, state.x + step);
+        const s = 28;
+        if (dir === "up") state.y = Math.max(24, state.y - s);
+        if (dir === "down") state.y = Math.min(canvas.height - 24, state.y + s);
+        if (dir === "left") state.x = Math.max(24, state.x - s);
+        if (dir === "right") state.x = Math.min(canvas.width - 24, state.x + s);
       } else if (id === "pixel_golf") {
         if (dir === "up" || dir === "left") state.angle -= 0.18;
         if (dir === "down" || dir === "right") state.angle += 0.18;
@@ -1056,34 +1264,23 @@
       }
     }
 
-    function checkXoxWinner(b) {
-      const lines = [
-        [0,1,2],[3,4,5],[6,7,8],
-        [0,3,6],[1,4,7],[2,5,8],
-        [0,4,8],[2,4,6]
-      ];
-      for (const [a, c, d] of lines) {
-        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
-      }
+    function checkXoxWin(b) {
+      const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      for (const [a, c, d] of lines) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
       return b.every(Boolean) ? "DRAW" : null;
     }
 
-    function playXoxCell(idx) {
+    function playXox(idx) {
       if (state.board[idx]) return;
       state.board[idx] = state.turn;
       playSound("point");
-      const win = checkXoxWinner(state.board);
-      if (win === "X") {
-        score += 100;
-        saveScore("xox", score);
-        showToast("X KAZANDI!", "+100 Puan!");
-        state.board = Array(9).fill("");
-      } else if (win === "O") {
-        showToast("O KAZANDI!", "Yeni tur başlıyor.");
-        state.board = Array(9).fill("");
-      } else if (win === "DRAW") {
-        showToast("BERABERE!", "Yeni tur başlıyor.");
-        state.board = Array(9).fill("");
+      const w = checkXoxWin(state.board);
+      if (w === "X") {
+        score += 100; saveScore("xox", score); showToast("X KAZANDI!", "+100 Puan!"); state.board = Array(9).fill("");
+      } else if (w === "O") {
+        showToast("O KAZANDI!", "Yeni tur başlıyor."); state.board = Array(9).fill("");
+      } else if (w === "DRAW") {
+        showToast("BERABERE!", "Yeni tur başlıyor."); state.board = Array(9).fill("");
       } else {
         state.turn = state.turn === "X" ? "O" : "X";
         if (state.xoxVsCpu && state.turn === "O") {
@@ -1091,94 +1288,70 @@
           if (empty.length) {
             const pick = empty[Math.floor(Math.random() * empty.length)];
             state.board[pick] = "O";
-            const cpuWin = checkXoxWinner(state.board);
-            if (cpuWin === "O") {
-              showToast("CPU KAZANDI!", "Yeni tur başlıyor.");
-              state.board = Array(9).fill("");
-            } else if (cpuWin === "DRAW") {
-              state.board = Array(9).fill("");
-            }
+            const cw = checkXoxWin(state.board);
+            if (cw === "O") { showToast("CPU KAZANDI!", "Yeni tur başlıyor."); state.board = Array(9).fill(""); }
+            else if (cw === "DRAW") state.board = Array(9).fill("");
             state.turn = "X";
           }
         }
       }
-      updateHud();
+      syncHud();
     }
 
-    function clickMemoryCard(idx) {
+    function clickMem(idx) {
       if (state.lock || state.matched.includes(idx) || state.flipped.includes(idx)) return;
       state.flipped.push(idx);
       playSound("point");
       if (state.flipped.length === 2) {
         const [a, b] = state.flipped;
         if (state.cards[a] === state.cards[b]) {
-          state.matched.push(a, b);
-          state.flipped = [];
-          score += 50;
-          updateHud();
+          state.matched.push(a, b); state.flipped = []; score += 50; syncHud();
           if (state.matched.length === state.cards.length) {
             saveScore("memory", score + 100);
-            showToast("TEBRİKLER!", "Tüm kartlar eşleşti! Yeni deste hazır.");
+            showToast("TEBRİKLER!", "Tüm kartlar eşleşti!");
             const syms = ["👾", "🕹️", "🚀", "💎", "⭐", "🔥", "👾", "🕹️", "🚀", "💎", "⭐", "🔥"];
             state.cards = syms.sort(() => Math.random() - 0.5);
             state.matched = [];
           }
         } else {
           state.lock = true;
-          setTimeout(() => {
-            state.flipped = [];
-            state.lock = false;
-          }, 550);
+          setTimeout(() => { state.flipped = []; state.lock = false; }, 520);
         }
       }
     }
 
-    function clickMineCell(idx) {
+    function clickMine(idx) {
       const cell = state.grid[idx];
       if (!cell || cell.open) return;
-      if (state.mineFlag) {
-        cell.flag = !cell.flag;
-        playSound("select");
-        return;
-      }
+      if (state.mineFlag) { cell.flag = !cell.flag; playSound("select"); return; }
       if (cell.flag) return;
       cell.open = true;
       if (cell.mine) {
         state.grid.forEach((c) => { if (c.mine) c.open = true; });
-        finishGame(score);
-        return;
+        endGame(score); return;
       }
-      score += 20;
-      playSound("point");
-      updateHud();
-      const safeLeft = state.grid.filter((c) => !c.mine && !c.open).length;
-      if (safeLeft === 0) {
-        score += 150;
-        saveScore("mines", score);
-        showToast("TEMİZLENDİ!", "Tüm mayınlardan kurtuldun!");
-        resetGameState(true);
+      score += 20; playSound("point"); syncHud();
+      if (state.grid.filter((c) => !c.mine && !c.open).length === 0) {
+        score += 150; saveScore("mines", score); showToast("TEMİZLENDİ!", "Tüm güvenli kareler açıldı!"); resetGame(true);
       }
     }
 
-    function clickSimonPad(padIdx) {
+    function clickSimon(idx) {
       if (state.showing) return;
       playSound("point");
-      if (state.seq[state.userIdx] === padIdx) {
+      if (state.seq[state.userIdx] === idx) {
         state.userIdx++;
         if (state.userIdx >= state.seq.length) {
-          score += 30;
-          updateHud();
+          score += 30; syncHud();
           state.seq.push(Math.floor(Math.random() * 4));
-          state.userIdx = 0;
-          state.showIdx = 0;
-          state.showing = true;
+          state.userIdx = 0; state.showIdx = 0; state.showing = true;
         }
       } else {
-        finishGame(score);
+        endGame(score);
       }
     }
 
-    function toggleTile(idx) {
+    function clickTile(idx) {
       const targets = [idx];
       const r = Math.floor(idx / 4), c = idx % 4;
       if (r > 0) targets.push((r - 1) * 4 + c);
@@ -1186,339 +1359,201 @@
       if (c > 0) targets.push(r * 4 + (c - 1));
       if (c < 3) targets.push(r * 4 + (c + 1));
       targets.forEach((t) => { state.tiles[t] = !state.tiles[t]; });
-      playSound("point");
-      score += 10;
-      updateHud();
+      playSound("point"); score += 10; syncHud();
       if (state.tiles.every(Boolean) || state.tiles.every((v) => !v)) {
-        score += 150;
-        saveScore("tile_flip", score);
-        showToast("HARİKA!", "Tüm karolar eşitlendi!");
+        score += 150; saveScore("tile_flip", score); showToast("HARİKA!", "Tüm karolar eşitlendi!");
         state.tiles = Array.from({ length: 16 }, (_, i) => i % 2 === 0);
       }
     }
 
-    function handleAction() {
-      if (!gameRunning) {
-        startOrRestartGame();
-        return;
-      }
+    function handleAct() {
+      if (!gameRunning) { startWithCoin(); return; }
       const id = activeGame.id;
-      if (id === "invaders") {
-        state.bullets.push({ x: state.shipX, y: canvas.height - 54 });
-        playSound("laser");
-      } else if (id === "shooter_x") {
-        state.bullets.push({ x: 74, y: state.y });
-        playSound("laser");
-      } else if (id === "flappy") {
-        state.vy = -6.8;
-        playSound("point");
-      } else if (id === "cyber_jump") {
-        if (state.grounded) {
-          state.vy = -10.5;
-          state.grounded = false;
-          playSound("point");
-        }
-      } else if (id === "clicker") {
-        state.taps++;
-        score = state.taps * 10;
-        playSound("point");
-        updateHud();
-      } else if (id === "reflex_box") {
-        if (state.phase === "go") {
-          score += 100;
-          playSound("coin");
-          updateHud();
-          state.phase = "wait";
-          state.timer = 60 + Math.floor(Math.random() * 100);
-        } else {
-          finishGame(score);
-        }
-      } else if (id === "pixel_golf") {
-        if (Math.hypot(state.vx, state.vy) < 0.2) {
-          state.vx = Math.cos(state.angle) * 8.5;
-          state.vy = Math.sin(state.angle) * 8.5;
-          playSound("point");
-        }
-      } else if (id === "nova_blast") {
-        state.waveR = 20;
-        playSound("laser");
-      } else if (id === "xox") {
-        const empty = state.board.findIndex((v) => !v);
-        if (empty !== -1) playXoxCell(empty);
-      } else if (id === "memory") {
-        const next = state.cards.findIndex((_, i) => !state.matched.includes(i) && !state.flipped.includes(i));
-        if (next !== -1) clickMemoryCard(next);
-      } else if (id === "mines") {
-        const next = state.grid.findIndex((c) => !c.open && !c.mine);
-        if (next !== -1) clickMineCell(next);
-      } else if (id === "simon") {
-        if (!state.showing) clickSimonPad(state.seq[state.userIdx]);
-      } else if (id === "tile_flip") {
-        toggleTile(Math.floor(Math.random() * 16));
-      } else if (id === "aim_pulse") {
-        score += 25;
-        playSound("point");
+      if (id === "invaders") { state.bullets.push({ x: state.shipX, y: canvas.height - 54 }); playSound("laser"); }
+      else if (id === "shooter_x") { state.bullets.push({ x: 74, y: state.y }); playSound("laser"); }
+      else if (id === "flappy") { state.vy = -6.8; playSound("point"); }
+      else if (id === "cyber_jump" && state.grounded) { state.vy = -10.5; state.grounded = false; playSound("point"); }
+      else if (id === "clicker") { state.taps++; score = state.taps * 10; playSound("point"); syncHud(); }
+      else if (id === "reflex_box") {
+        if (state.phase === "go") { score += 100; playSound("coin"); syncHud(); state.phase = "wait"; state.timer = 60 + Math.floor(Math.random() * 100); }
+        else endGame(score);
+      } else if (id === "pixel_golf" && Math.hypot(state.vx, state.vy) < 0.2) {
+        state.vx = Math.cos(state.angle) * 8.5; state.vy = Math.sin(state.angle) * 8.5; playSound("point");
+      } else if (id === "nova_blast") { state.waveR = 20; playSound("laser"); }
+      else if (id === "xox") { const e = state.board.findIndex((v) => !v); if (e !== -1) playXox(e); }
+      else if (id === "memory") { const n = state.cards.findIndex((_, i) => !state.matched.includes(i) && !state.flipped.includes(i)); if (n !== -1) clickMem(n); }
+      else if (id === "mines") { const n = state.grid.findIndex((c) => !c.open && !c.mine); if (n !== -1) clickMine(n); }
+      else if (id === "simon" && !state.showing) clickSimon(state.seq[state.userIdx]);
+      else if (id === "tile_flip") clickTile(Math.floor(Math.random() * 16));
+      else if (id === "aim_pulse") {
+        score += 25; playSound("point");
         state.tx = 70 + Math.random() * (canvas.width - 140);
         state.ty = 70 + Math.random() * (canvas.height - 140);
-        updateHud();
+        syncHud();
       }
     }
 
     canvas.addEventListener("click", (e) => {
-      if (!gameRunning) {
-        startOrRestartGame();
-        return;
-      }
+      if (!gameRunning) { startWithCoin(); return; }
       const rect = canvas.getBoundingClientRect();
       const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
       const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
       const id = activeGame.id;
 
       if (id === "xox") {
-        const startX = 170, startY = 90, cell = 100;
-        const c = Math.floor((cx - startX) / cell);
-        const r = Math.floor((cy - startY) / cell);
-        if (c >= 0 && c < 3 && r >= 0 && r < 3) playXoxCell(r * 3 + c);
+        const c = Math.floor((cx - 170) / 100), r = Math.floor((cy - 90) / 100);
+        if (c >= 0 && c < 3 && r >= 0 && r < 3) playXox(r * 3 + c);
       } else if (id === "memory") {
-        const startX = 140, startY = 80, w = 84, h = 84, gap = 12;
         for (let i = 0; i < 12; i++) {
-          const r = Math.floor(i / 4), c = i % 4;
-          const x = startX + c * (w + gap), y = startY + r * (h + gap);
-          if (cx >= x && cx <= x + w && cy >= y && cy <= y + h) clickMemoryCard(i);
+          const x = 140 + (i % 4) * 96, y = 80 + Math.floor(i / 4) * 96;
+          if (cx >= x && cx <= x + 84 && cy >= y && cy <= y + 84) clickMem(i);
         }
       } else if (id === "mines") {
-        const startX = 170, startY = 70, size = 50;
-        const c = Math.floor((cx - startX) / size);
-        const r = Math.floor((cy - startY) / size);
-        if (c >= 0 && c < 6 && r >= 0 && r < 6) clickMineCell(r * 6 + c);
+        const c = Math.floor((cx - 170) / 50), r = Math.floor((cy - 70) / 50);
+        if (c >= 0 && c < 6 && r >= 0 && r < 6) clickMine(r * 6 + c);
       } else if (id === "simon") {
-        const pads = [
-          { x: 180, y: 100 }, { x: 340, y: 100 },
-          { x: 180, y: 260 }, { x: 340, y: 260 }
-        ];
-        pads.forEach((p, idx) => {
-          if (cx >= p.x && cx <= p.x + 120 && cy >= p.y && cy <= p.y + 120) clickSimonPad(idx);
+        [{ x: 180, y: 100 }, { x: 340, y: 100 }, { x: 180, y: 260 }, { x: 340, y: 260 }].forEach((p, idx) => {
+          if (cx >= p.x && cx <= p.x + 120 && cy >= p.y && cy <= p.y + 120) clickSimon(idx);
         });
       } else if (id === "tile_flip") {
-        const startX = 180, startY = 100, size = 70;
-        const c = Math.floor((cx - startX) / size);
-        const r = Math.floor((cy - startY) / size);
-        if (c >= 0 && c < 4 && r >= 0 && r < 4) toggleTile(r * 4 + c);
+        const c = Math.floor((cx - 180) / 70), r = Math.floor((cy - 100) / 70);
+        if (c >= 0 && c < 4 && r >= 0 && r < 4) clickTile(r * 4 + c);
       } else if (id === "aim_pulse") {
         if (Math.hypot(cx - state.tx, cy - state.ty) <= state.r + 12) {
-          score += 25;
-          playSound("point");
+          score += 25; playSound("point");
           state.tx = 70 + Math.random() * (canvas.width - 140);
           state.ty = 70 + Math.random() * (canvas.height - 140);
-          updateHud();
+          syncHud();
         }
       } else {
-        handleAction();
+        handleAct();
       }
     });
 
-    function stepSimulation() {
+    function stepGame() {
       if (!gameRunning || gameOver) return;
       tickCount++;
       const id = activeGame.id;
 
-      if (id === "snake") {
-        if (tickCount % 7 === 0) {
-          const head = { x: state.body[0].x + state.dir.x, y: state.body[0].y + state.dir.y };
-          const cols = Math.floor(canvas.width / 20);
-          const rows = Math.floor(canvas.height / 20);
-          if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows || state.body.some((s) => s.x === head.x && s.y === head.y)) {
-            finishGame(score);
-            return;
-          }
-          state.body.unshift(head);
-          if (head.x === state.food.x && head.y === state.food.y) {
-            score += 15;
-            playSound("point");
-            state.food = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-            updateHud();
-          } else {
-            state.body.pop();
-          }
+      if (id === "snake" && tickCount % 7 === 0) {
+        const head = { x: state.body[0].x + state.dir.x, y: state.body[0].y + state.dir.y };
+        const cols = Math.floor(canvas.width / 20), rows = Math.floor(canvas.height / 20);
+        if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows || state.body.some((s) => s.x === head.x && s.y === head.y)) {
+          endGame(score); return;
         }
+        state.body.unshift(head);
+        if (head.x === state.food.x && head.y === state.food.y) {
+          score += 15; playSound("point");
+          state.food = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
+          syncHud();
+        } else state.body.pop();
       } else if (id === "invaders") {
         state.bullets.forEach((b) => { b.y -= 7; });
         state.bullets = state.bullets.filter((b) => b.y > 0);
-        let hitEdge = false;
+        let edge = false;
         state.aliens.forEach((a) => {
           if (!a.alive) return;
           a.x += state.alienDir * 1.3;
-          if (a.x < 30 || a.x > canvas.width - 30) hitEdge = true;
-          if (a.y > canvas.height - 70) finishGame(score);
+          if (a.x < 30 || a.x > canvas.width - 30) edge = true;
+          if (a.y > canvas.height - 70) endGame(score);
         });
-        if (hitEdge) {
-          state.alienDir *= -1;
-          state.aliens.forEach((a) => { if (a.alive) a.y += 16; });
-        }
-        state.bullets.forEach((b) => {
-          state.aliens.forEach((a) => {
-            if (a.alive && Math.abs(b.x - a.x) < 22 && Math.abs(b.y - a.y) < 16) {
-              a.alive = false;
-              b.y = -50;
-              score += 25;
-              playSound("point");
-              updateHud();
-            }
-          });
-        });
-        if (state.aliens.every((a) => !a.alive)) {
-          score += 150;
-          saveScore("invaders", score);
-          showToast("DALGA TEMİZLENDİ!", "Yeni filo geliyor!");
-          resetGameState(true);
-        }
+        if (edge) { state.alienDir *= -1; state.aliens.forEach((a) => { if (a.alive) a.y += 16; }); }
+        state.bullets.forEach((b) => state.aliens.forEach((a) => {
+          if (a.alive && Math.abs(b.x - a.x) < 22 && Math.abs(b.y - a.y) < 16) {
+            a.alive = false; b.y = -50; score += 25; playSound("point"); syncHud();
+          }
+        }));
+        if (state.aliens.every((a) => !a.alive)) { score += 150; saveScore("invaders", score); resetGame(true); }
       } else if (id === "breakout") {
-        const b = state.ball;
-        b.x += b.vx;
-        b.y += b.vy;
+        const b = state.ball; b.x += b.vx; b.y += b.vy;
         if (b.x < 10 || b.x > canvas.width - 10) b.vx *= -1;
         if (b.y < 10) b.vy *= -1;
-        if (b.y > canvas.height - 38 && b.x > state.padX && b.x < state.padX + 100) {
-          b.vy = -Math.abs(b.vy);
-          playSound("select");
-        }
+        if (b.y > canvas.height - 38 && b.x > state.padX && b.x < state.padX + 100) { b.vy = -Math.abs(b.vy); playSound("select"); }
         state.bricks.forEach((br) => {
           if (br.alive && b.x > br.x && b.x < br.x + br.w && b.y > br.y && b.y < br.y + br.h) {
-            br.alive = false;
-            b.vy *= -1;
-            score += 20;
-            playSound("point");
-            updateHud();
+            br.alive = false; b.vy *= -1; score += 20; playSound("point"); syncHud();
           }
         });
-        if (state.bricks.every((br) => !br.alive)) {
-          score += 200;
-          saveScore("breakout", score);
-          resetGameState(true);
-        }
-        if (b.y > canvas.height) finishGame(score);
+        if (state.bricks.every((br) => !br.alive)) { score += 200; saveScore("breakout", score); resetGame(true); }
+        if (b.y > canvas.height) endGame(score);
       } else if (id === "pong") {
-        const b = state.ball;
-        b.x += b.vx;
-        b.y += b.vy;
+        const b = state.ball; b.x += b.vx; b.y += b.vy;
         if (b.y < 10 || b.y > canvas.height - 10) b.vy *= -1;
         state.aiY += (b.y - (state.aiY + 40)) * 0.065;
-        if (b.x < 36 && b.y > state.pongY && b.y < state.pongY + 80) {
-          b.vx = Math.abs(b.vx) + 0.15;
-          score += 10;
-          playSound("point");
-          updateHud();
-        }
-        if (b.x > canvas.width - 36 && b.y > state.aiY && b.y < state.aiY + 80) {
-          b.vx = -Math.abs(b.vx);
-        }
-        if (b.x < 0 || b.x > canvas.width) finishGame(score);
+        if (b.x < 36 && b.y > state.pongY && b.y < state.pongY + 80) { b.vx = Math.abs(b.vx) + 0.15; score += 10; playSound("point"); syncHud(); }
+        if (b.x > canvas.width - 36 && b.y > state.aiY && b.y < state.aiY + 80) b.vx = -Math.abs(b.vx);
+        if (b.x < 0 || b.x > canvas.width) endGame(score);
       } else if (id === "dodge") {
-        if (tickCount % 22 === 0) {
-          state.items.push({ x: 30 + Math.random() * (canvas.width - 60), y: -15, r: 14 });
-        }
+        if (tickCount % 22 === 0) state.items.push({ x: 30 + Math.random() * (canvas.width - 60), y: -15, r: 14 });
         for (let i = state.items.length - 1; i >= 0; i--) {
           state.items[i].y += 4.6;
-          if (Math.hypot(state.items[i].x - state.x, state.items[i].y - (canvas.height - 42)) < state.items[i].r + 16) {
-            finishGame(score);
-            return;
-          }
-          if (state.items[i].y > canvas.height + 20) {
-            state.items.splice(i, 1);
-            score += 5;
-            updateHud();
-          }
+          if (Math.hypot(state.items[i].x - state.x, state.items[i].y - (canvas.height - 42)) < state.items[i].r + 16) { endGame(score); return; }
+          if (state.items[i].y > canvas.height + 20) { state.items.splice(i, 1); score += 5; syncHud(); }
         }
       } else if (id === "clicker") {
         state.timeLeft -= 1 / 60;
-        if (state.timeLeft <= 0) finishGame(score);
-      } else if (id === "simon") {
-        if (state.showing && tickCount % 32 === 0) {
-          state.showIdx++;
-          if (state.showIdx >= state.seq.length) {
-            state.showing = false;
-          } else {
-            playSound("select");
-          }
-        }
+        if (state.timeLeft <= 0) endGame(score);
+      } else if (id === "simon" && state.showing && tickCount % 32 === 0) {
+        state.showIdx++;
+        if (state.showIdx >= state.seq.length) state.showing = false;
+        else playSound("select");
       } else if (id === "flappy") {
-        state.vy += 0.36;
-        state.y += state.vy;
-        if (state.y < 10 || state.y > canvas.height - 10) { finishGame(score); return; }
+        state.vy += 0.36; state.y += state.vy;
+        if (state.y < 10 || state.y > canvas.height - 10) { endGame(score); return; }
         if (tickCount % 95 === 0) state.pipes.push({ x: canvas.width + 20, gapY: 110 + Math.random() * 240, passed: false });
         for (let i = state.pipes.length - 1; i >= 0; i--) {
           state.pipes[i].x -= 3.2;
-          if (Math.abs(state.pipes[i].x - 140) < 26 && Math.abs(state.y - state.pipes[i].gapY) > 62) {
-            finishGame(score); return;
-          }
-          if (!state.pipes[i].passed && state.pipes[i].x < 140) {
-            state.pipes[i].passed = true; score += 10; playSound("point"); updateHud();
-          }
+          if (Math.abs(state.pipes[i].x - 140) < 26 && Math.abs(state.y - state.pipes[i].gapY) > 62) { endGame(score); return; }
+          if (!state.pipes[i].passed && state.pipes[i].x < 140) { state.pipes[i].passed = true; score += 10; playSound("point"); syncHud(); }
           if (state.pipes[i].x < -40) state.pipes.splice(i, 1);
         }
       } else if (id === "catcher") {
-        if (tickCount % 26 === 0) {
-          state.drops.push({ x: 30 + Math.random() * (canvas.width - 60), y: -15, bomb: Math.random() < 0.28 });
-        }
+        if (tickCount % 26 === 0) state.drops.push({ x: 30 + Math.random() * (canvas.width - 60), y: -15, bomb: Math.random() < 0.28 });
         for (let i = state.drops.length - 1; i >= 0; i--) {
-          const d = state.drops[i];
-          d.y += 4;
+          const d = state.drops[i]; d.y += 4;
           if (Math.abs(d.x - state.x) < 34 && Math.abs(d.y - (canvas.height - 36)) < 22) {
-            if (d.bomb) { finishGame(score); return; }
-            score += 15; playSound("point"); updateHud();
-            state.drops.splice(i, 1);
-          } else if (d.y > canvas.height + 20) {
-            state.drops.splice(i, 1);
-          }
+            if (d.bomb) { endGame(score); return; }
+            score += 15; playSound("point"); syncHud(); state.drops.splice(i, 1);
+          } else if (d.y > canvas.height + 20) state.drops.splice(i, 1);
         }
       } else if (id === "shooter_x") {
         state.bullets.forEach((b) => { b.x += 8; });
         state.bullets = state.bullets.filter((b) => b.x < canvas.width);
         if (tickCount % 34 === 0) state.enemies.push({ x: canvas.width + 20, y: 40 + Math.random() * (canvas.height - 80) });
         for (let i = state.enemies.length - 1; i >= 0; i--) {
-          const en = state.enemies[i];
-          en.x -= 3.8;
-          if (en.x < 60) { finishGame(score); return; }
+          const en = state.enemies[i]; en.x -= 3.8;
+          if (en.x < 60) { endGame(score); return; }
           state.bullets.forEach((b) => {
-            if (Math.hypot(b.x - en.x, b.y - en.y) < 24) {
-              en.x = -100; b.x = 9999; score += 20; playSound("point"); updateHud();
-            }
+            if (Math.hypot(b.x - en.x, b.y - en.y) < 24) { en.x = -100; b.x = 9999; score += 20; playSound("point"); syncHud(); }
           });
           if (en.x < -30) state.enemies.splice(i, 1);
         }
       } else if (id === "maze_dash") {
         for (const w of state.walls) {
-          if (state.px + 12 > w.x && state.px - 12 < w.x + w.w && state.py + 12 > w.y && state.py - 12 < w.y + w.h) {
-            finishGame(score); return;
-          }
+          if (state.px + 12 > w.x && state.px - 12 < w.x + w.w && state.py + 12 > w.y && state.py - 12 < w.y + w.h) { endGame(score); return; }
         }
         if (state.px > state.goal.x && state.py > state.goal.y && state.py < state.goal.y + state.goal.h) {
-          score += 100;
-          playSound("coin");
-          updateHud();
+          score += 100; playSound("coin"); syncHud();
           state.px = 60; state.py = 240;
           state.walls.forEach((w) => { w.y = 20 + Math.random() * 190; });
         }
-      } else if (id === "reflex_box") {
-        if (state.phase === "wait") {
-          state.timer--;
-          if (state.timer <= 0) { state.phase = "go"; playSound("select"); }
-        }
+      } else if (id === "reflex_box" && state.phase === "wait") {
+        state.timer--;
+        if (state.timer <= 0) { state.phase = "go"; playSound("select"); }
       } else if (id === "cyber_jump") {
-        state.vy += 0.55;
-        state.y += state.vy;
+        state.vy += 0.55; state.y += state.vy;
         if (state.y >= 360) { state.y = 360; state.vy = 0; state.grounded = true; }
         state.obs.forEach((o) => {
           o.x -= 5.2;
-          if (o.x < -30) { o.x = canvas.width + 80 + Math.random() * 140; score += 15; playSound("point"); updateHud(); }
-          if (Math.abs(o.x - 120) < 24 && state.y + 18 > 390 - o.h) finishGame(score);
+          if (o.x < -30) { o.x = canvas.width + 80 + Math.random() * 140; score += 15; playSound("point"); syncHud(); }
+          if (Math.abs(o.x - 120) < 24 && state.y + 18 > 390 - o.h) endGame(score);
         });
       } else if (id === "laser_grid") {
         state.beamY += state.beamDir * 3.4;
         if (state.beamY < 40 || state.beamY > canvas.height - 40) state.beamDir *= -1;
-        if (Math.abs(state.y - state.beamY) < 14) { finishGame(score); return; }
+        if (Math.abs(state.y - state.beamY) < 14) { endGame(score); return; }
         if (Math.hypot(state.x - state.orb.x, state.y - state.orb.y) < 28) {
-          score += 25; playSound("point"); updateHud();
+          score += 25; playSound("point"); syncHud();
           state.orb = { x: 60 + Math.random() * (canvas.width - 120), y: 60 + Math.random() * (canvas.height - 120) };
         }
       } else if (id === "pixel_golf") {
@@ -1527,7 +1562,7 @@
         if (state.bx < 15 || state.bx > canvas.width - 15) state.vx *= -1;
         if (state.by < 15 || state.by > canvas.height - 15) state.vy *= -1;
         if (Math.hypot(state.bx - state.hole.x, state.by - state.hole.y) < 22) {
-          score += 100; playSound("coin"); updateHud();
+          score += 100; playSound("coin"); syncHud();
           state.bx = 100; state.by = 100 + Math.random() * 280; state.vx = 0; state.vy = 0;
           state.hole = { x: 420 + Math.random() * 150, y: 80 + Math.random() * 320 };
         }
@@ -1535,429 +1570,281 @@
         if (tickCount % 32 === 0) state.cars.push({ lane: Math.floor(Math.random() * 3), y: -40 });
         for (let i = state.cars.length - 1; i >= 0; i--) {
           state.cars[i].y += 5.4;
-          if (state.cars[i].lane === state.lane && Math.abs(state.cars[i].y - 380) < 42) { finishGame(score); return; }
-          if (state.cars[i].y > canvas.height + 40) { state.cars.splice(i, 1); score += 10; updateHud(); }
+          if (state.cars[i].lane === state.lane && Math.abs(state.cars[i].y - 380) < 42) { endGame(score); return; }
+          if (state.cars[i].y > canvas.height + 40) { state.cars.splice(i, 1); score += 10; syncHud(); }
         }
       } else if (id === "star_guard") {
-        if (tickCount % 36 === 0) {
-          const ang = Math.random() * Math.PI * 2;
-          state.rocks.push({ x: 320 + Math.cos(ang) * 280, y: 240 + Math.sin(ang) * 280, ang });
-        }
+        if (tickCount % 36 === 0) { const ang = Math.random() * Math.PI * 2; state.rocks.push({ x: 320 + Math.cos(ang) * 280, y: 240 + Math.sin(ang) * 280, ang }); }
         for (let i = state.rocks.length - 1; i >= 0; i--) {
-          const r = state.rocks[i];
-          r.x -= Math.cos(r.ang) * 2.5;
-          r.y -= Math.sin(r.ang) * 2.5;
+          const r = state.rocks[i]; r.x -= Math.cos(r.ang) * 2.5; r.y -= Math.sin(r.ang) * 2.5;
           const dist = Math.hypot(r.x - 320, r.y - 240);
           const diff = Math.atan2(Math.sin(r.ang - state.angle), Math.cos(r.ang - state.angle));
-          if (dist < 48 && dist > 32 && Math.abs(diff) < 0.65) {
-            state.rocks.splice(i, 1); score += 20; playSound("point"); updateHud();
-          } else if (dist < 22) {
-            finishGame(score); return;
-          }
+          if (dist < 48 && dist > 32 && Math.abs(diff) < 0.65) { state.rocks.splice(i, 1); score += 20; playSound("point"); syncHud(); }
+          else if (dist < 22) { endGame(score); return; }
         }
       } else if (id === "nova_blast") {
-        if (state.waveR > 0) {
-          state.waveR += 9;
-          if (state.waveR > 220) state.waveR = 0;
-        }
-        if (tickCount % 34 === 0) {
-          const a = Math.random() * Math.PI * 2;
-          state.drones.push({ x: 320 + Math.cos(a) * 270, y: 240 + Math.sin(a) * 270, a });
-        }
+        if (state.waveR > 0) { state.waveR += 9; if (state.waveR > 220) state.waveR = 0; }
+        if (tickCount % 34 === 0) { const a = Math.random() * Math.PI * 2; state.drones.push({ x: 320 + Math.cos(a) * 270, y: 240 + Math.sin(a) * 270, a }); }
         for (let i = state.drones.length - 1; i >= 0; i--) {
-          const d = state.drones[i];
-          d.x -= Math.cos(d.a) * 2.3; d.y -= Math.sin(d.a) * 2.3;
+          const d = state.drones[i]; d.x -= Math.cos(d.a) * 2.3; d.y -= Math.sin(d.a) * 2.3;
           const dist = Math.hypot(d.x - 320, d.y - 240);
-          if (state.waveR > 0 && Math.abs(dist - state.waveR) < 22) {
-            state.drones.splice(i, 1); score += 20; playSound("point"); updateHud();
-          } else if (dist < 22) {
-            finishGame(score); return;
-          }
+          if (state.waveR > 0 && Math.abs(dist - state.waveR) < 22) { state.drones.splice(i, 1); score += 20; playSound("point"); syncHud(); }
+          else if (dist < 22) { endGame(score); return; }
         }
       } else if (id === "aim_pulse") {
         state.timeLeft -= 1 / 60;
-        if (state.timeLeft <= 0) finishGame(score);
+        if (state.timeLeft <= 0) endGame(score);
       }
     }
 
-    function renderFrame() {
-      ctx.fillStyle = "#060914";
+    function drawFrame() {
+      ctx.fillStyle = "#060916";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-
       ctx.strokeStyle = "rgba(0, 245, 212, 0.06)";
       ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 32) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-      }
-      for (let y = 0; y < canvas.height; y += 32) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-      }
+      for (let x = 0; x < canvas.width; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+      for (let y = 0; y < canvas.height; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
 
       const id = activeGame.id;
-
       if (id === "snake") {
-        ctx.fillStyle = "#ff2a85";
-        ctx.fillRect(state.food.x * 20 + 2, state.food.y * 20 + 2, 16, 16);
-        state.body.forEach((seg, idx) => {
-          ctx.fillStyle = idx === 0 ? "#00f5d4" : "#38bdf8";
-          ctx.fillRect(seg.x * 20 + 1, seg.y * 20 + 1, 18, 18);
-        });
+        ctx.fillStyle = "#ff2a85"; ctx.fillRect(state.food.x * 20 + 2, state.food.y * 20 + 2, 16, 16);
+        state.body.forEach((s, i) => { ctx.fillStyle = i === 0 ? "#00f5d4" : "#38bdf8"; ctx.fillRect(s.x * 20 + 1, s.y * 20 + 1, 18, 18); });
       } else if (id === "invaders") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(state.shipX - 20, canvas.height - 42, 40, 20);
-        ctx.fillStyle = "#ffd166";
-        state.bullets.forEach((b) => ctx.fillRect(b.x - 3, b.y, 6, 14));
-        ctx.fillStyle = "#ff2a85";
-        state.aliens.forEach((a) => { if (a.alive) ctx.fillRect(a.x - 18, a.y - 12, 36, 24); });
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(state.shipX - 20, canvas.height - 42, 40, 20);
+        ctx.fillStyle = "#ffd166"; state.bullets.forEach((b) => ctx.fillRect(b.x - 3, b.y, 6, 14));
+        ctx.fillStyle = "#ff2a85"; state.aliens.forEach((a) => { if (a.alive) ctx.fillRect(a.x - 18, a.y - 12, 36, 24); });
       } else if (id === "breakout") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(state.padX, canvas.height - 32, 100, 14);
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath(); ctx.arc(state.ball.x, state.ball.y, 8, 0, Math.PI * 2); ctx.fill();
-        state.bricks.forEach((br) => {
-          if (br.alive) {
-            ctx.fillStyle = "#ff2a85";
-            ctx.fillRect(br.x, br.y, br.w, br.h);
-          }
-        });
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(state.padX, canvas.height - 32, 100, 14);
+        ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(state.ball.x, state.ball.y, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ff2a85"; state.bricks.forEach((br) => { if (br.alive) ctx.fillRect(br.x, br.y, br.w, br.h); });
       } else if (id === "xox") {
-        const startX = 170, startY = 90, cell = 100;
-        ctx.strokeStyle = "#00f5d4";
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#00f5d4"; ctx.lineWidth = 3;
         for (let i = 0; i < 9; i++) {
-          const r = Math.floor(i / 3), c = i % 3;
-          ctx.strokeRect(startX + c * cell, startY + r * cell, cell, cell);
+          const x = 170 + (i % 3) * 100, y = 90 + Math.floor(i / 3) * 100;
+          ctx.strokeRect(x, y, 100, 100);
           if (state.board[i]) {
             ctx.fillStyle = state.board[i] === "X" ? "#ff2a85" : "#ffd166";
-            ctx.font = "bold 44px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(state.board[i], startX + c * cell + cell / 2, startY + r * cell + cell / 2);
+            ctx.font = "bold 44px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(state.board[i], x + 50, y + 50);
           }
         }
         ctx.textAlign = "start";
       } else if (id === "memory") {
-        const startX = 140, startY = 80, w = 84, h = 84, gap = 12;
         state.cards.forEach((sym, i) => {
-          const r = Math.floor(i / 4), c = i % 4;
-          const x = startX + c * (w + gap), y = startY + r * (h + gap);
+          const x = 140 + (i % 4) * 96, y = 80 + Math.floor(i / 4) * 96;
           const open = state.matched.includes(i) || state.flipped.includes(i);
-          ctx.fillStyle = open ? "#1e293b" : "#9b5de5";
-          ctx.fillRect(x, y, w, h);
-          if (open) {
-            ctx.font = "34px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(sym, x + w / 2, y + h / 2);
-            ctx.textAlign = "start";
-          }
+          ctx.fillStyle = open ? "#1e293b" : "#9b5de5"; ctx.fillRect(x, y, 84, 84);
+          if (open) { ctx.font = "34px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(sym, x + 42, y + 42); ctx.textAlign = "start"; }
         });
       } else if (id === "pong") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(20, state.pongY, 12, 80);
-        ctx.fillStyle = "#ff2a85";
-        ctx.fillRect(canvas.width - 32, state.aiY, 12, 80);
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath(); ctx.arc(state.ball.x, state.ball.y, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(20, state.pongY, 12, 80);
+        ctx.fillStyle = "#ff2a85"; ctx.fillRect(canvas.width - 32, state.aiY, 12, 80);
+        ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(state.ball.x, state.ball.y, 9, 0, Math.PI * 2); ctx.fill();
       } else if (id === "mines") {
-        const startX = 170, startY = 70, size = 50;
         state.grid.forEach((cell, i) => {
-          const r = Math.floor(i / 6), c = i % 6;
-          const x = startX + c * size, y = startY + r * size;
+          const x = 170 + (i % 6) * 50, y = 70 + Math.floor(i / 6) * 50;
           ctx.fillStyle = cell.open ? (cell.mine ? "#ff2a85" : "#1e293b") : "#334155";
-          ctx.fillRect(x + 2, y + 2, size - 4, size - 4);
-          ctx.font = "bold 18px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          if (cell.open) {
-            ctx.fillStyle = "#eef2ff";
-            ctx.fillText(cell.mine ? "💣" : (cell.count || ""), x + size / 2, y + size / 2);
-          } else if (cell.flag) {
-            ctx.fillText("🚩", x + size / 2, y + size / 2);
-          }
+          ctx.fillRect(x + 2, y + 2, 46, 46);
+          ctx.font = "bold 18px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          if (cell.open) { ctx.fillStyle = "#f1f5ff"; ctx.fillText(cell.mine ? "💣" : (cell.count || ""), x + 25, y + 25); }
+          else if (cell.flag) ctx.fillText("🚩", x + 25, y + 25);
         });
         ctx.textAlign = "start";
       } else if (id === "dodge") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(state.x - 18, canvas.height - 54, 36, 24);
-        ctx.fillStyle = "#ff2a85";
-        state.items.forEach((m) => { ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(state.x - 18, canvas.height - 54, 36, 24);
+        ctx.fillStyle = "#ff2a85"; state.items.forEach((m) => { ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill(); });
       } else if (id === "clicker") {
-        ctx.fillStyle = "#ffd166";
-        ctx.font = "bold 24px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(`Kalan Süre: ${Math.max(0, state.timeLeft).toFixed(1)}s`, canvas.width / 2, 160);
-        ctx.fillStyle = "#00f5d4";
-        ctx.font = "bold 46px sans-serif";
-        ctx.fillText(`${state.taps} TIKLAMA`, canvas.width / 2, 240);
-        ctx.textAlign = "start";
+        ctx.fillStyle = "#ffd166"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`Süre: ${Math.max(0, state.timeLeft).toFixed(1)}s`, canvas.width / 2, 160);
+        ctx.fillStyle = "#00f5d4"; ctx.font = "bold 46px sans-serif";
+        ctx.fillText(`${state.taps} TIKLAMA`, canvas.width / 2, 240); ctx.textAlign = "start";
       } else if (id === "simon") {
-        const colors = ["#00f5d4", "#ff2a85", "#ffd166", "#9b5de5"];
-        const pads = [
-          { x: 180, y: 100 }, { x: 340, y: 100 },
-          { x: 180, y: 260 }, { x: 340, y: 260 }
-        ];
-        pads.forEach((p, idx) => {
-          const lit = state.showing && state.seq[state.showIdx] === idx;
-          ctx.globalAlpha = lit ? 1 : 0.42;
-          ctx.fillStyle = colors[idx];
-          ctx.fillRect(p.x, p.y, 120, 120);
+        const cols = ["#00f5d4", "#ff2a85", "#ffd166", "#9b5de5"];
+        [{ x: 180, y: 100 }, { x: 340, y: 100 }, { x: 180, y: 260 }, { x: 340, y: 260 }].forEach((p, idx) => {
+          ctx.globalAlpha = state.showing && state.seq[state.showIdx] === idx ? 1 : 0.42;
+          ctx.fillStyle = cols[idx]; ctx.fillRect(p.x, p.y, 120, 120);
         });
         ctx.globalAlpha = 1;
       } else if (id === "flappy") {
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath(); ctx.arc(140, state.y, 14, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#00f5d4";
-        state.pipes.forEach((p) => {
-          ctx.fillRect(p.x - 20, 0, 40, p.gapY - 62);
-          ctx.fillRect(p.x - 20, p.gapY + 62, 40, canvas.height - (p.gapY + 62));
-        });
+        ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(140, state.y, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#00f5d4"; state.pipes.forEach((p) => { ctx.fillRect(p.x - 20, 0, 40, p.gapY - 62); ctx.fillRect(p.x - 20, p.gapY + 62, 40, canvas.height - (p.gapY + 62)); });
       } else if (id === "catcher") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(state.x - 32, canvas.height - 44, 64, 18);
-        state.drops.forEach((d) => {
-          ctx.fillStyle = d.bomb ? "#ff2a85" : "#ffd166";
-          ctx.beginPath(); ctx.arc(d.x, d.y, 12, 0, Math.PI * 2); ctx.fill();
-        });
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(state.x - 32, canvas.height - 44, 64, 18);
+        state.drops.forEach((d) => { ctx.fillStyle = d.bomb ? "#ff2a85" : "#ffd166"; ctx.beginPath(); ctx.arc(d.x, d.y, 12, 0, Math.PI * 2); ctx.fill(); });
       } else if (id === "shooter_x") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(40, state.y - 14, 34, 28);
-        ctx.fillStyle = "#ffd166";
-        state.bullets.forEach((b) => ctx.fillRect(b.x, b.y - 3, 14, 6));
-        ctx.fillStyle = "#ff2a85";
-        state.enemies.forEach((en) => { ctx.beginPath(); ctx.arc(en.x, en.y, 16, 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(40, state.y - 14, 34, 28);
+        ctx.fillStyle = "#ffd166"; state.bullets.forEach((b) => ctx.fillRect(b.x, b.y - 3, 14, 6));
+        ctx.fillStyle = "#ff2a85"; state.enemies.forEach((en) => { ctx.beginPath(); ctx.arc(en.x, en.y, 16, 0, Math.PI * 2); ctx.fill(); });
       } else if (id === "maze_dash") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(state.goal.x, state.goal.y, state.goal.w, state.goal.h);
-        ctx.fillStyle = "#ff2a85";
-        state.walls.forEach((w) => ctx.fillRect(w.x, w.y, w.w, w.h));
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath(); ctx.arc(state.px, state.py, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(state.goal.x, state.goal.y, state.goal.w, state.goal.h);
+        ctx.fillStyle = "#ff2a85"; state.walls.forEach((w) => ctx.fillRect(w.x, w.y, w.w, w.h));
+        ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(state.px, state.py, 12, 0, Math.PI * 2); ctx.fill();
       } else if (id === "reflex_box") {
-        ctx.fillStyle = state.phase === "go" ? "#00f5d4" : "#ff2a85";
-        ctx.fillRect(120, 110, 400, 260);
-        ctx.fillStyle = "#060914";
-        ctx.font = "bold 28px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(state.phase === "go" ? "ŞİMDİ BAS!" : "BEKLE...", canvas.width / 2, 245);
-        ctx.textAlign = "start";
+        ctx.fillStyle = state.phase === "go" ? "#00f5d4" : "#ff2a85"; ctx.fillRect(120, 110, 400, 260);
+        ctx.fillStyle = "#060916"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(state.phase === "go" ? "ŞİMDİ BAS!" : "BEKLE...", canvas.width / 2, 245); ctx.textAlign = "start";
       } else if (id === "cyber_jump") {
-        ctx.fillStyle = "#334155";
-        ctx.fillRect(0, 390, canvas.width, 90);
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(104, state.y, 32, 32);
-        ctx.fillStyle = "#ff2a85";
-        state.obs.forEach((o) => ctx.fillRect(o.x, 390 - o.h, o.w, o.h));
+        ctx.fillStyle = "#334155"; ctx.fillRect(0, 390, canvas.width, 90);
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(104, state.y, 32, 32);
+        ctx.fillStyle = "#ff2a85"; state.obs.forEach((o) => ctx.fillRect(o.x, 390 - o.h, o.w, o.h));
       } else if (id === "laser_grid") {
-        ctx.fillStyle = "#ff2a85";
-        ctx.fillRect(0, state.beamY - 6, canvas.width, 12);
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath(); ctx.arc(state.orb.x, state.orb.y, 14, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#00f5d4";
-        ctx.beginPath(); ctx.arc(state.x, state.y, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ff2a85"; ctx.fillRect(0, state.beamY - 6, canvas.width, 12);
+        ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(state.orb.x, state.orb.y, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#00f5d4"; ctx.beginPath(); ctx.arc(state.x, state.y, 14, 0, Math.PI * 2); ctx.fill();
       } else if (id === "pixel_golf") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.beginPath(); ctx.arc(state.hole.x, state.hole.y, 18, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#ffd166";
-        ctx.beginPath();
-        ctx.moveTo(state.bx, state.by);
-        ctx.lineTo(state.bx + Math.cos(state.angle) * 45, state.by + Math.sin(state.angle) * 45);
-        ctx.stroke();
-        ctx.fillStyle = "#eef2ff";
-        ctx.beginPath(); ctx.arc(state.bx, state.by, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#00f5d4"; ctx.beginPath(); ctx.arc(state.hole.x, state.hole.y, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#ffd166"; ctx.beginPath(); ctx.moveTo(state.bx, state.by); ctx.lineTo(state.bx + Math.cos(state.angle) * 45, state.by + Math.sin(state.angle) * 45); ctx.stroke();
+        ctx.fillStyle = "#f1f5ff"; ctx.beginPath(); ctx.arc(state.bx, state.by, 10, 0, Math.PI * 2); ctx.fill();
       } else if (id === "turbo_lane") {
         const lanes = [180, 320, 460];
-        ctx.fillStyle = "#00f5d4";
-        ctx.fillRect(lanes[state.lane] - 20, 360, 40, 60);
-        ctx.fillStyle = "#ff2a85";
-        state.cars.forEach((c) => ctx.fillRect(lanes[c.lane] - 20, c.y - 30, 40, 60));
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(lanes[state.lane] - 20, 360, 40, 60);
+        ctx.fillStyle = "#ff2a85"; state.cars.forEach((c) => ctx.fillRect(lanes[c.lane] - 20, c.y - 30, 40, 60));
       } else if (id === "star_guard") {
-        ctx.fillStyle = "#ffd166";
-        ctx.beginPath(); ctx.arc(320, 240, 20, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#00f5d4";
-        ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.arc(320, 240, 40, state.angle - 0.6, state.angle + 0.6); ctx.stroke();
-        ctx.fillStyle = "#ff2a85";
-        state.rocks.forEach((r) => { ctx.beginPath(); ctx.arc(r.x, r.y, 10, 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(320, 240, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#00f5d4"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(320, 240, 40, state.angle - 0.6, state.angle + 0.6); ctx.stroke();
+        ctx.fillStyle = "#ff2a85"; state.rocks.forEach((r) => { ctx.beginPath(); ctx.arc(r.x, r.y, 10, 0, Math.PI * 2); ctx.fill(); });
       } else if (id === "tile_flip") {
-        const startX = 180, startY = 100, size = 70;
         state.tiles.forEach((on, i) => {
-          const r = Math.floor(i / 4), c = i % 4;
           ctx.fillStyle = on ? "#00f5d4" : "#1e293b";
-          ctx.fillRect(startX + c * size + 3, startY + r * size + 3, size - 6, size - 6);
+          ctx.fillRect(180 + (i % 4) * 70 + 3, 100 + Math.floor(i / 4) * 70 + 3, 64, 64);
         });
       } else if (id === "nova_blast") {
-        ctx.fillStyle = "#00f5d4";
-        ctx.beginPath(); ctx.arc(320, 240, 18, 0, Math.PI * 2); ctx.fill();
-        if (state.waveR > 0) {
-          ctx.strokeStyle = "#ffd166";
-          ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.arc(320, 240, state.waveR, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.fillStyle = "#ff2a85";
-        state.drones.forEach((d) => { ctx.beginPath(); ctx.arc(d.x, d.y, 11, 0, Math.PI * 2); ctx.fill(); });
+        ctx.fillStyle = "#00f5d4"; ctx.beginPath(); ctx.arc(320, 240, 18, 0, Math.PI * 2); ctx.fill();
+        if (state.waveR > 0) { ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(320, 240, state.waveR, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = "#ff2a85"; state.drones.forEach((d) => { ctx.beginPath(); ctx.arc(d.x, d.y, 11, 0, Math.PI * 2); ctx.fill(); });
       } else if (id === "aim_pulse") {
-        ctx.fillStyle = "#ffd166";
-        ctx.font = "bold 18px sans-serif";
-        ctx.fillText(`Süre: ${Math.max(0, state.timeLeft).toFixed(1)}s`, 20, 32);
-        ctx.fillStyle = "#ff2a85";
-        ctx.beginPath(); ctx.arc(state.tx, state.ty, state.r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#eef2ff";
-        ctx.beginPath(); ctx.arc(state.tx, state.ty, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffd166"; ctx.font = "bold 18px sans-serif"; ctx.fillText(`Süre: ${Math.max(0, state.timeLeft).toFixed(1)}s`, 20, 32);
+        ctx.fillStyle = "#ff2a85"; ctx.beginPath(); ctx.arc(state.tx, state.ty, state.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f1f5ff"; ctx.beginPath(); ctx.arc(state.tx, state.ty, 12, 0, Math.PI * 2); ctx.fill();
       }
 
       if (!gameRunning && !gameOver) {
-        ctx.fillStyle = "rgba(5, 7, 15, 0.72)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#00f5d4";
-        ctx.font = "bold 28px sans-serif";
-        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(4, 6, 14, 0.74)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#00f5d4"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
         ctx.fillText(activeGame.name.toUpperCase(), canvas.width / 2, canvas.height / 2 - 18);
-        ctx.fillStyle = coins > 0 ? "#ffd166" : "#ff2a85";
-        ctx.font = "16px sans-serif";
-        ctx.fillText(
-          coins > 0
-            ? "Başlamak için 'Başlat (1 Jeton)' butonuna veya ekrana tıkla"
-            : "Jetonun bitti! 'Reklam İzle (+1 Jeton)' ile jeton kazan",
-          canvas.width / 2,
-          canvas.height / 2 + 18
-        );
+        ctx.fillStyle = coins > 0 ? "#ffd166" : "#ff85b8"; ctx.font = "16px sans-serif";
+        ctx.fillText(coins > 0 ? "Başlamak için 'Başlat (1 Jeton)' butonuna bas" : "Jeton bitti! 'Reklam İzle (+1)' ile jeton al", canvas.width / 2, canvas.height / 2 + 18);
         ctx.textAlign = "start";
       }
 
       if (gameOver) {
-        ctx.fillStyle = "rgba(5, 7, 15, 0.8)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "#ff2a85";
-        ctx.font = "bold 32px sans-serif";
-        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(4, 6, 14, 0.82)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ff2a85"; ctx.font = "bold 32px sans-serif"; ctx.textAlign = "center";
         ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 14);
-        ctx.fillStyle = "#eef2ff";
-        ctx.font = "16px sans-serif";
-        ctx.fillText(
-          coins > 0
-            ? "Tekrar oynamak için Başlat'a (1 Jeton) bas"
-            : "Jetonun bitti! Reklam izleyip +1 Jeton al",
-          canvas.width / 2,
-          canvas.height / 2 + 22
-        );
+        ctx.fillStyle = "#f1f5ff"; ctx.font = "16px sans-serif";
+        ctx.fillText(coins > 0 ? "Tekrar oynamak için Başlat'a (1 Jeton) bas" : "Jeton bitti! Reklam izleyip +1 Jeton al", canvas.width / 2, canvas.height / 2 + 22);
         ctx.textAlign = "start";
       }
     }
 
-    function renderCatalog() {
-      const grid = document.getElementById("gameGrid");
-      const filtered = GAMES.filter((g) => {
+    function renderGrid() {
+      const grid = document.getElementById("gamesGrid");
+      const list = GAMES.filter((g) => {
         const catOk = activeCategory === "Tümü" || g.cat === activeCategory;
         const qOk = !searchQuery || g.name.toLowerCase().includes(searchQuery.toLowerCase()) || g.cat.toLowerCase().includes(searchQuery.toLowerCase());
         return catOk && qOk;
       });
-      grid.innerHTML = filtered
-        .map((g, idx) => `
-          <button type="button" class="game-item ${g.id === activeGame.id ? "active" : ""}" data-id="${g.id}">
-            <span class="game-num">#${String(idx + 1).padStart(2, "0")}</span>
-            <span class="game-name">${g.name}</span>
-            <span class="game-cat">${g.cat}</span>
-          </button>
-        `)
-        .join("");
+      grid.innerHTML = list.map((g, idx) => `
+        <button type="button" class="game-card ${g.id === activeGame.id ? "active" : ""}" data-id="${g.id}">
+          <div class="game-card-top">
+            <span class="game-idx">#${String(idx + 1).padStart(2, "0")}</span>
+            <span class="game-tag">${g.cat}</span>
+          </div>
+          <span class="game-card-name">${g.name}</span>
+        </button>
+      `).join("");
     }
 
-    function selectGame(gameId) {
-      const found = GAMES.find((g) => g.id === gameId);
+    function pickGame(id) {
+      const found = GAMES.find((g) => g.id === id);
       if (!found) return;
       activeGame = found;
       playSound("select");
-      renderCatalog();
+      renderGrid();
       renderLeaderboard();
-      resetGameState(false);
-      showToast("OYUN SEÇİLDİ", `${activeGame.name} — Başlatmak için 1 Jeton gerekli.`);
+      resetGame(false);
+      showToast("OYUN SEÇİLDİ", `${activeGame.name} hazır!`);
     }
 
-    document.getElementById("coinBtn").addEventListener("click", openAdModal);
-    document.getElementById("sideAdBtn").addEventListener("click", openAdModal);
-    document.getElementById("closeAdBtn").addEventListener("click", closeAdModal);
-    document.getElementById("claimCoinBtn").addEventListener("click", claimAdReward);
+    document.getElementById("openAdTopBtn").addEventListener("click", openAdModal);
+    document.getElementById("openAdSideBtn").addEventListener("click", openAdModal);
+    document.getElementById("cancelAdBtn").addEventListener("click", closeAdModal);
+    document.getElementById("claimRewardBtn").addEventListener("click", claimReward);
+    document.getElementById("startGameBtn").addEventListener("click", startWithCoin);
+    document.getElementById("actionTriggerBtn").addEventListener("click", handleAct);
+    document.getElementById("saveNameBtn").addEventListener("click", savePlayerName);
+    document.getElementById("resetScoresBtn").addEventListener("click", resetScores);
 
-    document.getElementById("crtBtn").addEventListener("click", (e) => {
+    document.getElementById("crtToggleBtn").addEventListener("click", (e) => {
       crtOn = !crtOn;
-      document.getElementById("crtBox").classList.toggle("crt-enabled", crtOn);
+      document.getElementById("crtFrame").classList.toggle("crt-on", crtOn);
       e.currentTarget.textContent = crtOn ? "📺 CRT: AÇIK" : "📺 CRT: KAPALI";
       playSound("select");
     });
 
-    document.getElementById("soundBtn").addEventListener("click", (e) => {
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
       soundOn = !soundOn;
       e.currentTarget.textContent = soundOn ? "🔊 Ses: AÇIK" : "🔇 Ses: KAPALI";
     });
-
-    document.getElementById("startBtn").addEventListener("click", startOrRestartGame);
-    document.getElementById("actionBtn").addEventListener("click", handleAction);
 
     document.getElementById("extraModeBtn").addEventListener("click", (e) => {
       if (activeGame.id === "xox") {
         state.xoxVsCpu = !state.xoxVsCpu;
         e.currentTarget.textContent = state.xoxVsCpu ? "Mod: 1P vs CPU" : "Mod: 2 Kişilik";
-        state.board = Array(9).fill("");
-        state.turn = "X";
+        state.board = Array(9).fill(""); state.turn = "X";
         showToast("XOX MODU", state.xoxVsCpu ? "Yapay zekaya karşı" : "2 Kişilik mod");
       } else if (activeGame.id === "mines") {
         state.mineFlag = !state.mineFlag;
         e.currentTarget.textContent = state.mineFlag ? "Mod: 🚩 Bayrak" : "Mod: ⛏️ Kazı";
-        showToast("MAYIN MODU", state.mineFlag ? "Bayrak dikme modu aktif" : "Kazı modu aktif");
+        showToast("MAYIN MODU", state.mineFlag ? "Bayrak modu aktif" : "Kazı modu aktif");
       }
     });
 
-    document.querySelectorAll(".dpad button[data-dir]").forEach((btn) => {
-      btn.addEventListener("click", () => handleDirection(btn.dataset.dir));
+    document.querySelectorAll(".dpad button[data-dir]").forEach((b) => {
+      b.addEventListener("click", () => handleDir(b.dataset.dir));
     });
 
-    document.getElementById("saveNameBtn").addEventListener("click", savePlayerName);
-    document.getElementById("resetScoresBtn").addEventListener("click", resetScores);
-
-    document.getElementById("categoryFilters").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-cat]");
-      if (!btn) return;
-      activeCategory = btn.dataset.cat;
-      document.querySelectorAll("#categoryFilters button").forEach((b) => b.classList.remove("btn-cyan"));
-      btn.classList.add("btn-cyan");
-      renderCatalog();
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const pill = e.target.closest(".pill[data-cat]");
+      if (!pill) return;
+      activeCategory = pill.dataset.cat;
+      document.querySelectorAll("#filterBar .pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      renderGrid();
     });
 
-    document.getElementById("gameSearch").addEventListener("input", (e) => {
+    document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value.trim();
-      renderCatalog();
+      renderGrid();
     });
 
-    document.getElementById("gameGrid").addEventListener("click", (e) => {
-      const item = e.target.closest(".game-item[data-id]");
-      if (!item) return;
-      selectGame(item.dataset.id);
-      document.getElementById("oyun-kabini").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("gamesGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".game-card[data-id]");
+      if (!card) return;
+      pickGame(card.dataset.id);
+      document.getElementById("cabinetSection").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     window.addEventListener("keydown", (e) => {
       if (document.activeElement && document.activeElement.tagName === "INPUT") return;
       if (document.getElementById("adModal").classList.contains("open")) return;
-      const key = e.key.toLowerCase();
-      if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) {
-        e.preventDefault();
-      }
-      if (key === "arrowup" || key === "w") handleDirection("up");
-      else if (key === "arrowdown" || key === "s") handleDirection("down");
-      else if (key === "arrowleft" || key === "a") handleDirection("left");
-      else if (key === "arrowright" || key === "d") handleDirection("right");
-      else if (key === " ") handleAction();
+      const k = e.key.toLowerCase();
+      if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) e.preventDefault();
+      if (k === "arrowup" || k === "w") handleDir("up");
+      else if (k === "arrowdown" || k === "s") handleDir("down");
+      else if (k === "arrowleft" || k === "a") handleDir("left");
+      else if (k === "arrowright" || k === "d") handleDir("right");
+      else if (k === " ") handleAct();
     });
 
     document.getElementById("playerNameInput").value = getPlayerName();
-    renderCatalog();
+    renderGrid();
     renderLeaderboard();
-    resetGameState(false);
+    resetGame(false);
 
     setInterval(() => {
-      stepSimulation();
-      renderFrame();
+      stepGame();
+      drawFrame();
     }, 1000 / 60);
   </script>
 </body>
