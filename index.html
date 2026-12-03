@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRRetro - 23 Oyunlu Retro Arcade Merkezi</title>
+<title>TRRetro - 30 Oyunlu Retro Arcade Merkezi</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--cyan:#2ff3e0;--pink:#ff3d9a;--yellow:#ffd23f;--text:#f4f1ff;--muted:#a49ccb;--line:rgba(170,140,255,.18);--font:"Chakra Petch",system-ui,"Segoe UI",sans-serif}
@@ -125,7 +125,7 @@ li strong{color:var(--yellow)}
   </section>
 
   <nav class="panel catalog">
-    <h3>23 Oyun</h3>
+    <h3>30 Oyun</h3>
     <input type="search" id="search" placeholder="Oyun ara...">
     <div class="row" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -384,6 +384,27 @@ const LANES = [180,320,460];
 const timer = () => text(`Süre: ${Math.max(0,S.time/60).toFixed(1)} sn`,16,24,18,C.yellow,"left");
 const countdown = () => { if(--S.time<=0) end(); };
 
+function mergeSpawn(b){ const e=b.map((v,i)=>v?-1:i).filter(i=>i>=0); if(e.length) b[e[irnd(e.length)]]=Math.random()<.9?2:4; }
+function whackNext(){ let i; do i=irnd(9); while(i===S.at); S.at=i; S.bomb=Math.random()<.2; S.t=Math.max(30,Math.round(60/speed())); }
+function whackHit(i){
+  if(i!==S.at){ sound("hit"); return; }
+  if(S.bomb) return end();
+  burst(200+i%3*120,130+Math.floor(i/3)*120); add(20); whackNext();
+}
+const MATH=[[110,230],[330,230],[110,340],[330,340]];
+function mathQ(n){
+  const op=["+","−","×"][irnd(n<4?2:3)], max=10+n*3;
+  let a=1+irnd(op==="×"?10:max), b=1+irnd(op==="×"?10:max);
+  if(op==="−"&&b>a) [a,b]=[b,a];
+  const ans=op==="+"?a+b:op==="−"?a-b:a*b, set=new Set([ans]);
+  while(set.size<4){ const v=ans+irnd(11)-5; if(v>=0) set.add(v); }
+  return { q:`${a} ${op} ${b}`, ans, opts:shuffle([...set]) };
+}
+function mathPick(i){
+  if(S.opts[i]===S.ans){ S.n++; add(20); Object.assign(S,mathQ(S.n)); }
+  else { sound("hit"); S.time-=300; toast("Yanlış! -5 sn"); Object.assign(S,mathQ(S.n)); }
+}
+
 /* ---------- oyunlar ---------- */
 const GAMES = [
 {id:"snake",name:"Süper Yılan",cat:"Arcade",tip:"Yön tuşları / kaydırma ile yılanı yönlendir.",
@@ -631,7 +652,90 @@ const GAMES = [
   init:()=>({x:320,y:240,time:900}),
   click(x,y){ if(Math.hypot(x-S.x,y-S.y)<=46){ burst(S.x,S.y,C.pink,22); add(25); S.x=rnd(60,W-60); S.y=rnd(60,H-60); } else sound("hit"); },
   update:countdown,
-  draw(){ timer(); circle(S.x,S.y,34,C.pink); circle(S.x,S.y,12,C.white); }}
+  draw(){ timer(); circle(S.x,S.y,34,C.pink); circle(S.x,S.y,12,C.white); }},
+
+{id:"merge",name:"Sayı Birleştirme",cat:"Bulmaca",tip:"Yön tuşları veya kaydırma ile aynı sayıları birleştir.",
+  init(){ const b=Array(16).fill(0); mergeSpawn(b); mergeSpawn(b); return {b}; },
+  dir(d){ let moved=false, gain=0;
+    for(let n=0;n<4;n++){
+      const ids=[0,1,2,3].map(k=>d==="left"?n*4+k:d==="right"?n*4+3-k:d==="up"?k*4+n:(3-k)*4+n);
+      const v=ids.map(i=>S.b[i]).filter(Boolean), out=[];
+      for(let i=0;i<v.length;i++){ if(v[i]===v[i+1]){ out.push(v[i]*2); gain+=v[i]*2; i++; } else out.push(v[i]); }
+      ids.forEach((i,k)=>{ const x=out[k]||0; if(S.b[i]!==x) moved=true; S.b[i]=x; });
+    }
+    if(!moved) return;
+    if(gain) add(gain); else sound("select");
+    mergeSpawn(S.b);
+    if(!S.b.some((v,i)=>!v||(i%4<3&&S.b[i+1]===v)||(i<12&&S.b[i+4]===v))) end();
+  },
+  draw(){ const cols=[C.dark,"#3b4a7a",C.blue,C.cyan,"#7ee081",C.yellow,"#ff9f1c","#ff6b4a",C.pink,"#d64bd6",C.purple,"#fff"];
+    S.b.forEach((v,i)=>{ const x=140+i%4*92, y=62+Math.floor(i/4)*92, k=v?Math.min(11,Math.log2(v)):0;
+      rect(x,y,84,84,cols[k]); if(v) text(v,x+42,y+44,v>999?24:32,k<2?"#fff":"#120a2c"); }); }},
+
+{id:"stack",name:"Kule Dizme",cat:"Refleks",tip:"Boşluk / dokunuş ile bloğu tam üst üste bırak.",
+  init:()=>({tower:[{x:220,w:200}],x:0,w:200,d:1}),
+  act(){ const t=S.tower[S.tower.length-1], l=Math.max(S.x,t.x), r=Math.min(S.x+S.w,t.x+t.w);
+    if(r-l<=0) return end();
+    const perfect=Math.abs(S.x-t.x)<6;
+    S.w=perfect?t.w:r-l; S.tower.push({x:perfect?t.x:l,w:S.w});
+    burst(S.tower[S.tower.length-1].x+S.w/2,190,C.cyan); add(perfect?30:10,perfect?"coin":"point");
+    if(perfect) toast("Tam isabet!");
+    S.x=0; S.d=1; },
+  update(){ S.x+=S.d*Math.min(10,3.5+S.tower.length*.2);
+    if(S.x<=0) S.d=1; if(S.x>=W-S.w) S.d=-1; },
+  draw(){ const top=S.tower.length;
+    S.tower.forEach((b,i)=>{ const y=210+(top-1-i)*30; if(y<H) rect(b.x,y,b.w,27,[C.purple,C.blue,C.cyan,C.yellow,C.pink][i%5]); });
+    rect(S.x,180,S.w,27,C.white); text(`Kat: ${top-1}`,24,30,26,C.yellow,"left"); }},
+
+{id:"whack",name:"Köstebek Vurma",cat:"Refleks",tip:"30 saniyede köstebeklere vur, bombaya dokunma! Tıkla veya yön tuşları + Boşluk.",
+  init:()=>({time:1800,at:4,bomb:false,t:55,cur:4}),
+  dir:d=>moveCursor(d,3,3), act:()=>whackHit(S.cur),
+  click(x,y){ const i=cellAt(x,y,140,70,120,3,3); if(i>=0){ S.cur=i; whackHit(i); } },
+  update(){ if(--S.t<=0) whackNext(); countdown(); },
+  draw(){ timer(); for(let i=0;i<9;i++){ const x=200+i%3*120, y=130+Math.floor(i/3)*120;
+      ctx.fillStyle="#05020f"; ctx.beginPath(); ctx.ellipse(x,y+30,46,17,0,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=C.purple; ctx.lineWidth=3; ctx.stroke(); if(i===S.at) text(S.bomb?"💣":"🐹",x,y,56); if(i===S.cur) outline(x-55,y-55,110,110); } }},
+
+{id:"road",name:"Karşıya Geç",cat:"Arcade",tip:"Yön tuşları veya gitmek istediğin tarafa dokun. Araçlara çarpmadan en üste çık.",
+  init:(level=1)=>({x:320,y:456,level,lanes:[1,2,3,4,5,6,7].map(i=>({y:i*54+24,v:(i%2?1:-1)*(1.4+Math.random()*1.4+level*.3),x:irnd(300)}))}),
+  dir(d){ const [a,b]={up:[0,-54],down:[0,54],left:[-40,0],right:[40,0]}[d];
+    S.x=clamp(S.x+a,20,W-20); S.y=Math.min(456,S.y+b); sound("select");
+    if(S.y<40){ add(100,"coin"); S=this.init(S.level+1); toast("Seviye "+S.level); } },
+  click(x,y){ const dx=x-S.x, dy=y-S.y; this.dir(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up")); },
+  update(){ for(const l of S.lanes){ l.x=(l.x+l.v+320)%320;
+      if(Math.abs(S.y-l.y)<20) for(const cx of [l.x,l.x+320,l.x+640]) if(Math.abs(cx-40-S.x)<34) return end(); } },
+  draw(){ rect(0,0,W,50,"rgba(47,243,224,.18)"); rect(0,432,W,48,"rgba(47,243,224,.1)");
+    S.lanes.forEach((l,i)=>{ for(const x of [l.x,l.x+320,l.x+640]){ rect(x-64,l.y-16,48,32,i%2?C.pink:C.purple); rect(x-40+(l.v>0?8:-18),l.y-10,10,20,C.dark); } });
+    circle(S.x,S.y,14,C.yellow); rect(S.x-7,S.y-5,4,4,"#111"); rect(S.x+3,S.y-5,4,4,"#111"); }},
+
+{id:"math",name:"Hızlı Matematik",cat:"Bulmaca",tip:"45 saniyede doğru cevabı seç. Tıkla veya yön tuşları + Boşluk. Yanlış cevap 5 sn götürür.",
+  init:()=>({time:2700,cur:0,...mathQ(0),n:0}),
+  dir:d=>moveCursor(d,2,2), act:()=>mathPick(S.cur),
+  click(x,y){ const i=MATH.findIndex(([a,b])=>x>=a&&x<=a+200&&y>=b&&y<=b+90); if(i>=0){ S.cur=i; mathPick(i); } },
+  update:countdown,
+  draw(){ timer(); text(S.q+" = ?",320,130,60,C.cyan);
+    MATH.forEach(([x,y],i)=>{ rect(x,y,200,90,C.dark); text(S.opts[i],x+100,y+47,36); if(i===S.cur) outline(x,y,200,90); }); }},
+
+{id:"balloon",name:"Balon Patlatma",cat:"Aksiyon",tip:"Balonlara dokun. Kaçan her balon 1 can götürür. Siyah balona dokunma!",
+  init:()=>({it:[],lives:3}),
+  click(x,y){ const b=[...S.it].reverse().find(b=>Math.hypot(x-b.x,y-b.y)<b.r+8); if(!b) return;
+    if(b.bad) return end(); b.gone=true; burst(b.x,b.y,b.c,22); add(15); S.it=S.it.filter(b=>!b.gone); },
+  update(){ if(every(34)) S.it.push({x:rnd(40,W-40),y:H+30,r:rnd(22,32),bad:Math.random()<.15,c:[C.pink,C.cyan,C.yellow,C.purple][irnd(4)]});
+    for(const b of S.it){ b.y-=2*speed(); if(b.y<-30){ b.gone=true; if(!b.bad){ S.lives--; sound("hit"); } } }
+    S.it=S.it.filter(b=>!b.gone); if(S.lives<=0) end(); },
+  draw(){ S.it.forEach(b=>{ rect(b.x-1,b.y+b.r,2,22,C.gray); circle(b.x,b.y,b.r,b.bad?"#222034":b.c); if(b.bad) text("☠️",b.x,b.y,22); });
+    text("❤️".repeat(Math.max(0,S.lives)),16,24,20,C.pink,"left"); }},
+
+{id:"gravity",name:"Yerçekimi Koşusu",cat:"Arcade",tip:"Boşluk / dokunuş ile yerçekimini ters çevir, engellerden kaç.",
+  init:()=>({y:394,g:1,o:[],next:60}),
+  act(){ S.g*=-1; sound("select"); },
+  update(){ S.y=clamp(S.y+S.g*11,60,394);
+    if(--S.next<=0){ S.o.push({x:W+20,top:Math.random()<.5,h:rnd(70,170)}); S.next=Math.round(rnd(60,90)/speed()); }
+    for(const o of S.o){ o.x-=5*speed(); const oy=o.top?60:420-o.h;
+      if(o.x<146&&o.x+30>120&&S.y+26>oy&&S.y<oy+o.h) return end();
+      if(!o.done&&o.x<90){ o.done=true; add(10); } }
+    S.o=S.o.filter(o=>o.x>-40); },
+  draw(){ rect(0,56,W,4,C.purple); rect(0,420,W,4,C.purple); S.o.forEach(o=>rect(o.x,o.top?60:420-o.h,30,o.h,C.pink));
+    rect(120,S.y,26,26,C.cyan); rect(134,S.y+(S.g>0?15:6),7,5,"#06121f"); }}
 ];
 
 /* ---------- skor & arayüz ---------- */
@@ -699,7 +803,7 @@ function pick(id){
   reset(); renderGrid(); renderBoard();
 }
 let category="Tümü";
-const ICONS={snake:"🐍",invaders:"👾",breakout:"🧱",xox:"❌",memory:"🃏",pong:"🏓",mines:"💣",dodge:"☄️",clicker:"👆",simon:"🎨",flappy:"🐤",catcher:"⭐",shooter_x:"🚀",maze_dash:"🌀",reflex_box:"⚡",cyber_jump:"🤖",laser_grid:"🔦",pixel_golf:"⛳",turbo_lane:"🏎️",star_guard:"🛡️",tile_flip:"🔲",nova_blast:"💥",aim_pulse:"🎯"};
+const ICONS={snake:"🐍",invaders:"👾",breakout:"🧱",xox:"❌",memory:"🃏",pong:"🏓",mines:"💣",dodge:"☄️",clicker:"👆",simon:"🎨",flappy:"🐤",catcher:"⭐",shooter_x:"🚀",maze_dash:"🌀",reflex_box:"⚡",cyber_jump:"🤖",laser_grid:"🔦",pixel_golf:"⛳",turbo_lane:"🏎️",star_guard:"🛡️",tile_flip:"🔲",nova_blast:"💥",aim_pulse:"🎯",merge:"🔢",stack:"🏗️",whack:"🐹",road:"🚦",math:"➗",balloon:"🎈",gravity:"🙃"};
 function renderGrid(){
   const q=$("search").value.trim().toLocaleLowerCase("tr");
   $("grid").innerHTML=GAMES
@@ -754,11 +858,12 @@ cv.addEventListener("pointerdown",e=>{
 cv.addEventListener("pointermove",e=>{
   if(!pointer) return;
   [pointer.x,pointer.y]=pos(e);
-  if(game.id==="snake"||game.id==="maze_dash"){
+  if(["snake","maze_dash","merge"].includes(game.id)){
     const dx=e.clientX-pointer.sx, dy=e.clientY-pointer.sy;
     if(Math.max(Math.abs(dx),Math.abs(dy))>28&&running&&!paused){
       game.dir(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
       pointer.sx=e.clientX; pointer.sy=e.clientY;
+      if(game.id==="merge") pointer=null; // her kaydırma tek hamle
     }
   }
 });
